@@ -44,6 +44,30 @@ The converter re-applies them to the home page (`MainV2`, see `HOME_FORM`); afte
 re-converting `BrandStudy`, re-apply them by hand; `assets/site.js`
 documents what it expects.
 
+## An answer replay (30 Nov 2026)
+
+A replay arrives as one finished HTML file with its styles, fonts, data and
+script inside it. It is converted, not hand-edited:
+
+```
+python _build/convert_replay.py path/to/replay/index.html niagara-wineries
+python _build/build.py
+```
+
+The converter reads only that one file and writes
+`_src/partials/replay-<slug>-head.html` (the replay's styles, placed in the
+page `<head>` through `head_partials`) and `_src/pages/replays-<slug>.html`.
+It fences the replay's page-wide styles so the shared header and footer look
+as they do everywhere else, adds the caveat line under each click-through
+view and the two links under the replay, and stops if the replay's markup is
+not what it expects. `convert_replay.py` lists every change it makes. The
+replay's IBM Plex fonts stay embedded in the page (SIL Open Font License).
+
+Before converting, the replay file is checked on the measurement side: only
+approved names, nothing that loads from another server. That check is not in
+this repo, on purpose: this repo is public, and a list of names to keep out
+would publish them.
+
 ## Pieces the build adds (12 Nov 2026)
 
 These are not in the mockups; the build puts them in, so a re-converted page
