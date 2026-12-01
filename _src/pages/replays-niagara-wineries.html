@@ -358,7 +358,7 @@ wineries: function(D, ctl){
   }
 
   // ---------- loop ----------
-  let last = null, raf = null;
+  let last = null, raf = null, hold = false, holdT = 0;   // hold: the first run is waiting for the stage to come on screen
   const busy = () => t < T_SPOT + 1.5 || sortAnim || pieces.length || ripples.length || (spot > 0 && (dismissed || spot < 1));
   function frame(ts){
     if (ctl.dead){ raf = null; return; }
@@ -367,9 +367,9 @@ wineries: function(D, ctl){
     step(dt); if (TRAILS) drawTrails(dt); draw();
     raf = busy() ? requestAnimationFrame(frame) : null;
   }
-  const kick = () => { if (!raf){ last = null; raf = requestAnimationFrame(frame); } };
-  function play(){ if (raf) cancelAnimationFrame(raf); raf = null; reset(); kick(); }
-  function jumpTo(sec){ if (raf) cancelAnimationFrame(raf); raf = null; reset(); while (t < sec) step(1 / 30); draw(); }
+  const kick = () => { if (!raf && !hold){ last = null; raf = requestAnimationFrame(frame); } };
+  function play(){ hold = false; clearTimeout(holdT); if (raf) cancelAnimationFrame(raf); raf = null; reset(); kick(); }
+  function jumpTo(sec){ hold = false; clearTimeout(holdT); if (raf) cancelAnimationFrame(raf); raf = null; reset(); while (t < sec) step(1 / 30); draw(); }
   function dismiss(){ dismissed = true; $("end").classList.remove("on"); coach(); kick(); }
   function setMode(m){
     if (m === mode) return; mode = m;
@@ -523,7 +523,7 @@ wineries: function(D, ctl){
   function closeDetail(){
     chrome(true); if (draf) cancelAnimationFrame(draf); detail = null; dcv.hidden = true; back.hidden = true; $("caveat").hidden = true;
     if (TALL){ document.body.classList.remove("detailing"); window.scrollTo(0, savedY); }
-    draw(); coach(); if (busy()) kick();
+    draw(); coach(); if (busy()) kick(); look();
   }
   canvas.addEventListener("click", ev => { const b = canvas.getBoundingClientRect(), s = W / b.width, hit = hitAt((ev.clientX - b.left) * s, (ev.clientY - b.top) * s); if (hit) openDetail(hit.w.i); });
   back.addEventListener("click", closeDetail);
@@ -532,16 +532,27 @@ wineries: function(D, ctl){
   document.addEventListener("keydown", ev => { if (ev.key === "Escape" && detail) closeDetail(); }, {signal: ctl.signal});
   window.__replayDetail = (label, instant) => { const c = clusters.find(c => c.w.label === label); if (c) openDetail(c.w.i, instant); };
 
-  // ---------- fit the whole stage in the window ----------
+  // ---------- size the stage from the page's width ----------
+  // Not from the height left under the heading: that drew the stage narrow, and its names too small to read.
+  // It is held back only so the whole stage can be seen in one window, under a bar that sticks to the top if the page has one.
+  const topBar = () => [...document.querySelectorAll("header")].find(h => getComputedStyle(h).position === "sticky");
   function fit(){
     stage.style.maxWidth = ""; stage.style.margin = "";
     if (TALL) return;
-    const full = stage.parentElement.clientWidth - 48;
-    const top = stage.getBoundingClientRect().top + window.scrollY, avail = window.innerHeight - top - 10;
-    stage.style.maxWidth = Math.max(Math.min(full, 720), Math.min(full, avail * W / H)) + "px"; stage.style.margin = "0 auto";
+    const full = stage.parentElement.clientWidth - 48, bar = topBar();
+    const room = window.innerHeight - (bar ? bar.offsetHeight : 0) - 16;
+    stage.style.maxWidth = Math.max(Math.min(full, 720), Math.min(full, room * W / H)) + "px"; stage.style.margin = "0 auto";
   }
   window.addEventListener("resize", fit, {signal: ctl.signal});
   if (window.matchMedia){ const mq = window.matchMedia("(max-width: 700px)"), flip = () => { try { location.reload(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener("change", flip, {signal: ctl.signal}); }
+
+  // ---------- start when the stage is on screen ----------
+  // The first run waits until three-quarters of the stage can be seen (or three-quarters of the window under the top bar,
+  // where the stage is taller than that), so nobody scrolls down to a replay already part-way through.
+  // The Replay button starts it at once, and reduced motion shows the finished picture at once, as before.
+  const seen = () => { const b = stage.getBoundingClientRect(), bar = topBar(), top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0; return Math.min(b.bottom, window.innerHeight) - Math.max(b.top, top) >= .75 * Math.min(b.height, window.innerHeight - top); };
+  function look(){ if (!hold || detail || !seen()) return; hold = false; holdT = setTimeout(() => { if (ctl.dead) return; if (detail){ hold = true; return; } play(); }, 500); }
+  window.addEventListener("scroll", look, {passive: true, signal: ctl.signal}); window.addEventListener("resize", look, {signal: ctl.signal});
 
   // ---------- start ----------
   $("nTotal").textContent = fmt(total);
@@ -567,7 +578,7 @@ wineries: function(D, ctl){
   $("endX").addEventListener("click", dismiss);
   window.__replayJump = jumpTo; window.__replayMode = setMode; window.__replayDismiss = dismiss;
   renderKey();
-  const go = () => { fit(); layout(); placeCoach(); reset(); const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce) jumpTo(T_SPOT + 1); else { draw(); setTimeout(() => { if (!ctl.dead) play(); }, 500); } };
+  const go = () => { fit(); layout(); placeCoach(); reset(); const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce) jumpTo(T_SPOT + 1); else { draw(); hold = true; look(); } };
   let started = false; const once = () => { if (!started && !ctl.dead){ started = true; go(); } };
   if (document.fonts && document.fonts.load) Promise.all(['600 20px "IBM Plex Serif"', '400 17px "IBM Plex Serif"', '400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 13px "IBM Plex Sans"', '500 12px "IBM Plex Mono"'].map(f => document.fonts.load(f))).then(once, once);
   setTimeout(once, 1800);
@@ -822,7 +833,7 @@ sources: function(D, ctl){
   }
 
   // ---------- loop ----------
-  let last = null, raf = null;
+  let last = null, raf = null, hold = false, holdT = 0;   // hold: the first run is waiting for the stage to come on screen
   const busy = () => t < T_SPOT + 1.5 || sortAnim || pieces.length || (spot > 0 && (dismissed || spot < 1));
   function frame(ts){
     if (ctl.dead){ raf = null; return; }
@@ -831,9 +842,9 @@ sources: function(D, ctl){
     step(dt); if (TRAILS) drawTrails(dt); draw();
     raf = busy() ? requestAnimationFrame(frame) : null;
   }
-  const kick = () => { if (!raf){ last = null; raf = requestAnimationFrame(frame); } };
-  function play(){ if (raf) cancelAnimationFrame(raf); raf = null; reset(); kick(); }
-  function jumpTo(sec){ if (raf) cancelAnimationFrame(raf); raf = null; reset(); while (t < sec) step(1 / 30); draw(); }
+  const kick = () => { if (!raf && !hold){ last = null; raf = requestAnimationFrame(frame); } };
+  function play(){ hold = false; clearTimeout(holdT); if (raf) cancelAnimationFrame(raf); raf = null; reset(); kick(); }
+  function jumpTo(sec){ hold = false; clearTimeout(holdT); if (raf) cancelAnimationFrame(raf); raf = null; reset(); while (t < sec) step(1 / 30); draw(); }
   function dismiss(){ dismissed = true; $("end").classList.remove("on"); coach(); kick(); }
   function setMode(m){
     if (m === mode) return; mode = m;
@@ -1002,7 +1013,7 @@ sources: function(D, ctl){
   function closeDetail(){
     chrome(true); if (draf) cancelAnimationFrame(draf); detail = null; dcv.hidden = true; back.hidden = true; $("caveat").hidden = true;
     if (TALL){ document.body.classList.remove("detailing"); window.scrollTo(0, savedY); }
-    draw(); coach(); if (busy()) kick();
+    draw(); coach(); if (busy()) kick(); look();
   }
   canvas.addEventListener("click", ev => {
     const b = canvas.getBoundingClientRect(), s = W / b.width, x = (ev.clientX - b.left) * s, y = (ev.clientY - b.top) * s, hit = hitAt(x, y);
@@ -1019,18 +1030,26 @@ sources: function(D, ctl){
   window.__clusterAt = pred => { const c = clusters.filter(c => c.show && pred(c)).sort((a, b) => b.r - a.r)[0]; return c ? [c.x, c.y] : null; };
 
   // ---------- size the stage from the page's width ----------
-  // Not from the height left under the heading: that drew this view narrow, and its names too small to read.
+  // Not from the height left under the heading: that drew the stage narrow, and its names too small to read.
   // It is held back only so the whole stage can be seen in one window, under a bar that sticks to the top if the page has one.
+  const topBar = () => [...document.querySelectorAll("header")].find(h => getComputedStyle(h).position === "sticky");
   function fit(){
     stage.style.maxWidth = ""; stage.style.margin = "";
     if (TALL) return;
-    const full = stage.parentElement.clientWidth - 48;
-    const bar = [...document.querySelectorAll("header")].find(h => getComputedStyle(h).position === "sticky");
+    const full = stage.parentElement.clientWidth - 48, bar = topBar();
     const room = window.innerHeight - (bar ? bar.offsetHeight : 0) - 16;
     stage.style.maxWidth = Math.max(Math.min(full, 720), Math.min(full, room * W / H)) + "px"; stage.style.margin = "0 auto";
   }
   window.addEventListener("resize", fit, {signal: ctl.signal});
   if (window.matchMedia){ const mq = window.matchMedia("(max-width: 700px)"), flip = () => { try { location.reload(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener("change", flip, {signal: ctl.signal}); }
+
+  // ---------- start when the stage is on screen ----------
+  // The first run waits until three-quarters of the stage can be seen (or three-quarters of the window under the top bar,
+  // where the stage is taller than that), so nobody scrolls down to a replay already part-way through.
+  // The Replay button starts it at once, and reduced motion shows the finished picture at once, as before.
+  const seen = () => { const b = stage.getBoundingClientRect(), bar = topBar(), top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0; return Math.min(b.bottom, window.innerHeight) - Math.max(b.top, top) >= .75 * Math.min(b.height, window.innerHeight - top); };
+  function look(){ if (!hold || detail || !seen()) return; hold = false; holdT = setTimeout(() => { if (ctl.dead) return; if (detail){ hold = true; return; } play(); }, 500); }
+  window.addEventListener("scroll", look, {passive: true, signal: ctl.signal}); window.addEventListener("resize", look, {signal: ctl.signal});
 
   // ---------- start ----------
   $("nTotal").textContent = fmt(total);
@@ -1065,7 +1084,7 @@ sources: function(D, ctl){
   window.__replayJump = jumpTo; window.__replayMode = setMode; window.__replayDismiss = dismiss;
   window.__state = () => ({nDone, nMent, nSites, mZ: Object.assign({}, mZ), zones: Object.fromEntries(Object.keys(Z).map(k => [k, [Math.round(Z[k].x), Math.round(Z[k].y), Math.round(Z[k].w), Math.round(Z[k].h)]]))});
   renderKey();
-  const go = () => { fit(); layout(); placeCoach(); reset(); const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce) jumpTo(T_SPOT + 1); else { draw(); setTimeout(() => { if (!ctl.dead) play(); }, 500); } };
+  const go = () => { fit(); layout(); placeCoach(); reset(); const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; if (reduce) jumpTo(T_SPOT + 1); else { draw(); hold = true; look(); } };
   let started = false; const once = () => { if (!started && !ctl.dead){ started = true; go(); } };
   if (document.fonts && document.fonts.load) Promise.all(['600 20px "IBM Plex Serif"', '400 17px "IBM Plex Serif"', '400 13px "IBM Plex Sans"', '500 13px "IBM Plex Sans"', '600 13px "IBM Plex Sans"', '500 12px "IBM Plex Mono"'].map(f => document.fonts.load(f))).then(once, once);
   setTimeout(once, 1800);
