@@ -10,7 +10,8 @@
       "description": "We ask AI what your customers ask, and publish what it says. Studies of what ChatGPT, Claude, Gemini, Perplexity and Google say about businesses.",
       "scripts": ["/assets/site.js"],
       "findings_signup": "home",
-      "head_partials": ["org-jsonld.html"]
+      "head_partials": ["org-jsonld.html"],
+      "require": ["<a class=\"tile-link__other\" href=\"/replays/niagara-wineries/\">Watch the replay →</a>"]
     },
     {
       "source": "study.html",
@@ -89,7 +90,8 @@
       "title": "Where does AI send people wine tasting in Niagara-on-the-Lake? — AIVI Labs",
       "description": "We asked ChatGPT, Claude, Gemini, Perplexity and Google where to go wine tasting in Niagara-on-the-Lake 2,304 times. Five wineries get more than 40% of the mentions, and about 1 in 7 answers names a winery that has closed. November 13–15, 2026.",
       "scripts": ["/assets/site.js"],
-      "findings_signup": "before-cta"
+      "findings_signup": "before-cta",
+      "require": ["<a href=\"/replays/niagara-wineries/\" class=\"fw-600\">Watch the replay →</a>", "/assets/img/replay-niagara-wineries.webp"]
     },
     {
       "source": "replays-niagara-wineries.html",

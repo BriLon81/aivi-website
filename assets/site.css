@@ -292,6 +292,13 @@ a.card-link:hover { border-color: var(--green); color: var(--ink); }
    phones the columns and the labels are held to equal widths (min-width: 0),
    so each label sits under its bar; the 44px bars narrow, and the type is
    small enough that "1 in 100" fits its column. */
+/* A tile that is one big link and also holds a second link (home page, wineries tile). A link cannot contain a link,
+   so the tile is a box: its main link's ::after covers the whole tile, and any other link sits above that. */
+.tile-link { position: relative; }
+.tile-link a { color: var(--green); text-decoration: none; }
+.tile-link a:hover { text-decoration: underline; }
+.tile-link__main::after { content: ""; position: absolute; inset: 0; }
+.tile-link__other { position: relative; z-index: 1; }
 .hero-chart > [role="img"] span { white-space: nowrap; }
 @media (max-width: 560px) {
   .hero-chart { padding: 28px 16px !important; }

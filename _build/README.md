@@ -84,6 +84,19 @@ keeps them. Their wording was given in the brief of 12 Nov 2026; do not reword.
   `_src/pages/study.html`. After re-converting `BrandStudy`, re-apply it by
   hand along with the form attributes; the build fails (`require`) until it is
   back.
+- **Links to the answer replay** (1 Dec 2026), in two page bodies. After
+  re-converting either mockup, re-apply them by hand; the build fails
+  (`require`) until they are back. Their wording was given in the brief of
+  1 Dec 2026; do not reword.
+  - `_src/pages/studies-niagara-wineries.html`: the "Watch the answers" card
+    between the green box and "What we found". Its picture is
+    `assets/img/replay-niagara-wineries.webp`, a still of the finished replay
+    ("Wineries named", coloured by AI) cropped to the stage. Retake it if the
+    replay's data changes.
+  - `_src/pages/index.html`: "Watch the replay →" beside "Read the study →" in
+    the wineries tile. A link cannot contain a link, so the tile is a box
+    (`.tile-link` in `site.css`) whose "Read the study" link still covers all
+    of it.
 - **Organisation details** (`_src/partials/org-jsonld.html`): JSON-LD in the
   home page's `<head>`. Its logo is `/assets/favicon.svg` (`brand/` is not
   published).
