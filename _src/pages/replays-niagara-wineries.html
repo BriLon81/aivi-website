@@ -70,7 +70,7 @@
   <header class="mast">
     <div>
       <p class="kicker">Niagara-on-the-Lake wineries</p>
-      <h1>Which websites 1,536 AI answers cited</h1>
+      <h1 class="measure">Which websites 1,536 AI answers cited</h1>
       <p class="lede" id="lede"></p>
     </div>
     <div class="tally">
@@ -516,7 +516,7 @@ wineries: function(D, ctl){
     const again = !!detail;
     if (TALL && !again) savedY = window.scrollY;
     coachDone = true; coach(); if (raf){ cancelAnimationFrame(raf); raf = null; } chrome(false, clusters[i]); if (draf) cancelAnimationFrame(draf);
-    detail = {i, t0: performance.now(), instant}; dcv.hidden = false; back.hidden = false; $("caveat").hidden = false; if (!TALL) $("caveat").scrollIntoView({block: "nearest", behavior: "smooth"}); tip.style.display = "none";
+    detail = {i, t0: performance.now(), instant}; dcv.hidden = false; back.hidden = false; $("caveat").hidden = false; if (!TALL){ const bar = document.querySelector(".site-header"), over = $("caveat").getBoundingClientRect().bottom - window.innerHeight, spare = stage.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0); if (over > 0 && spare > 0) window.scrollBy({top: Math.min(over, spare), behavior: "smooth"}); } tip.style.display = "none";
     if (TALL && !again){ document.body.classList.add("detailing"); window.scrollTo(0, 0); try { document.querySelector(".dbar").scrollIntoView({block: "start"}); } catch (e) {} }
     drawDetail(); if (kb) (TALL ? $("back2") : back).focus();
   }
@@ -995,7 +995,7 @@ sources: function(D, ctl){
     const again = !!detail, info = describe(target);
     if (TALL && !again) savedY = window.scrollY;
     coachDone = true; coach(); if (raf){ cancelAnimationFrame(raf); raf = null; } chrome(false, info); if (draf) cancelAnimationFrame(draf);
-    detail = {target, info, t0: performance.now(), instant}; dcv.hidden = false; back.hidden = false; $("caveat").hidden = false; if (!TALL) $("caveat").scrollIntoView({block: "nearest", behavior: "smooth"}); tip.style.display = "none";
+    detail = {target, info, t0: performance.now(), instant}; dcv.hidden = false; back.hidden = false; $("caveat").hidden = false; if (!TALL){ const bar = document.querySelector(".site-header"), over = $("caveat").getBoundingClientRect().bottom - window.innerHeight, spare = stage.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0); if (over > 0 && spare > 0) window.scrollBy({top: Math.min(over, spare), behavior: "smooth"}); } tip.style.display = "none";
     if (TALL && !again){ document.body.classList.add("detailing"); window.scrollTo(0, 0); try { document.querySelector(".dbar").scrollIntoView({block: "start"}); } catch (e) {} }
     drawDetail(); if (kb) (TALL ? $("back2") : back).focus();
   }
@@ -1018,13 +1018,16 @@ sources: function(D, ctl){
   window.__replayClose = () => { if (detail) closeDetail(); };
   window.__clusterAt = pred => { const c = clusters.filter(c => c.show && pred(c)).sort((a, b) => b.r - a.r)[0]; return c ? [c.x, c.y] : null; };
 
-  // ---------- fit the whole stage in the window ----------
+  // ---------- size the stage from the page's width ----------
+  // Not from the height left under the heading: that drew this view narrow, and its names too small to read.
+  // It is held back only so the whole stage can be seen in one window, under a bar that sticks to the top if the page has one.
   function fit(){
     stage.style.maxWidth = ""; stage.style.margin = "";
     if (TALL) return;
     const full = stage.parentElement.clientWidth - 48;
-    const top = stage.getBoundingClientRect().top + window.scrollY, avail = window.innerHeight - top - 10;
-    stage.style.maxWidth = Math.max(Math.min(full, 720), Math.min(full, avail * W / H)) + "px"; stage.style.margin = "0 auto";
+    const bar = [...document.querySelectorAll("header")].find(h => getComputedStyle(h).position === "sticky");
+    const room = window.innerHeight - (bar ? bar.offsetHeight : 0) - 16;
+    stage.style.maxWidth = Math.max(Math.min(full, 720), Math.min(full, room * W / H)) + "px"; stage.style.margin = "0 auto";
   }
   window.addEventListener("resize", fit, {signal: ctl.signal});
   if (window.matchMedia){ const mq = window.matchMedia("(max-width: 700px)"), flip = () => { try { location.reload(); } catch (e) {} }; if (mq.addEventListener) mq.addEventListener("change", flip, {signal: ctl.signal}); }

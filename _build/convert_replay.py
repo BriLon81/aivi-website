@@ -29,7 +29,9 @@ markup has moved is looked at by a person, not guessed at.
   5. A caveat line with a link to /study/ is added under the stage. It shows
      while a click-through (by-AI) view is open; two statements in the replay's
      open and close functions switch it on and off. On the wide layout the page
-     scrolls just far enough to show the line when a view opens.
+     scrolls just far enough to show the line when a view opens, but never so
+     far that the top of the view (and its Back button) goes under the site's
+     header, which sticks to the top of the window.
   6. Two links are added under the replay (the study, /study/).
 
 The wording of the added lines was given in the brief of 30 Nov 2026; do not
@@ -125,7 +127,10 @@ def main(argv: list[str]) -> int:
     body.sub(f"https://aivilabs.io{study}", study, 2)
     body.sub('  <section class="notes">', CAVEAT + '  <section class="notes">', 2)
     body.sub("dcv.hidden = false; back.hidden = false;", 'dcv.hidden = false; back.hidden = false; $("caveat").hidden = false; '
-             'if (!TALL) $("caveat").scrollIntoView({block: "nearest", behavior: "smooth"});', 2)
+             'if (!TALL){ const bar = document.querySelector(".site-header"), '
+             'over = $("caveat").getBoundingClientRect().bottom - window.innerHeight, '
+             'spare = stage.getBoundingClientRect().top - (bar ? bar.getBoundingClientRect().bottom : 0); '
+             'if (over > 0 && spare > 0) window.scrollBy({top: Math.min(over, spare), behavior: "smooth"}); }', 2)
     body.sub("dcv.hidden = true; back.hidden = true;", 'dcv.hidden = true; back.hidden = true; $("caveat").hidden = true;', 2)
     body.sub('<div id="view"></div>\n', '<div id="view"></div>\n' + AFTER.format(study=study), 1)
 
