@@ -37,6 +37,8 @@ PAGES = {
     "Downtowns": ("studies-ontario-downtowns", "/studies/ontario-downtowns/"),
     "Wineries": ("studies-niagara-wineries", "/studies/niagara-wineries/"),
     "CokePepsi": ("lab-coke-or-pepsi", "/lab/coke-or-pepsi/"),
+    "SeniorLiving": ("studies-senior-living", "/studies/senior-living/"),
+    "SeniorLivingServices": ("studies-senior-living-services", "/studies/senior-living/services/"),
     "About": ("about", "/about/"),
 }
 
