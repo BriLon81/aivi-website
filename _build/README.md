@@ -40,7 +40,7 @@ repeats. The mockup drop folder stays outside the repo.
 
 The home-page and /study/ forms carry a few attributes the mockups do not have
 (`id`, `name`, the hidden `website` honeypot, the consent line, the error slot).
-The converter re-applies them to the home page (`MainV2`, see `HOME_FORM`); after
+The converter re-applies them to the home page (`MainV3`, see `HOME_FORM`); after
 re-converting `BrandStudy`, re-apply them by hand; `assets/site.js`
 documents what it expects.
 
@@ -177,3 +177,13 @@ same name as a page folder.
   They were re-skinned on 2026-10-27 by swapping only their colour and font
   variables.
 - Commit a token, place_id or anything from `r/` or `reports/`.
+
+## Home v3, one band per study (6 Dec 2026)
+
+The home page now comes from the `MainV3` artboard (MainV2 is retired). The
+three lead studies each get a full-width band in the study's own colour, and
+every chart colours an AI the same way the answer replays do (ChatGPT
+#0A9FB5, Claude #C98500, Gemini #6A4CE2, Perplexity #D6336C, Google's AI
+answer #0B1220). A picture uploaded to the canvas is mapped to its file in
+`assets/img/` through `IMAGES` in the converter; an unlisted upload stops the
+conversion.
