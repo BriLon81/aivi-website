@@ -38,6 +38,7 @@ PAGES = {
     "Wineries": ("studies-niagara-wineries", "/studies/niagara-wineries/"),
     "CokePepsi": ("lab-coke-or-pepsi", "/lab/coke-or-pepsi/"),
     "About": ("about", "/about/"),
+    "Insurance": ("studies-car-insurance-ontario", "/studies/car-insurance-ontario/"),  # 2026-12-06
 }
 
 # href rewrites, applied in order (longest first so "Main.dc.html#x" wins over "Main.dc.html")

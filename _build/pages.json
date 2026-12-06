@@ -57,6 +57,15 @@
       "findings_signup": "before-cta"
     },
     {
+      "source": "studies-car-insurance-ontario.html",
+      "out": "studies/car-insurance-ontario/index.html",
+      "url": "/studies/car-insurance-ontario/",
+      "title": "Car insurance in Ontario — AIVI Labs",
+      "description": "Ask AI about car insurance in Ontario, and it mentions brokers. Then it names insurers you buy from directly.",
+      "scripts": ["/assets/site.js"],
+      "findings_signup": "before-cta"
+    },
+    {
       "source": "studies-injury-law-ontario.html",
       "out": "studies/injury-law-ontario/index.html",
       "url": "/studies/injury-law-ontario/",
