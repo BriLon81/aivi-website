@@ -26,7 +26,7 @@ OUT_DIR = ROOT / "_src" / "pages"
 
 # mockup file stem -> (page slug, live URL)
 PAGES = {
-    "MainV2": ("index", "/"),  # Home v2 (2026-11-11); the old Main mockup is retired
+    "MainV3": ("index", "/"),  # Home v3, one band per study (2026-12-06); MainV2 is retired
     "BrandStudy": ("study", "/study/"),
     "HowWeMeasure": ("how-we-measure", "/how-we-measure/"),
     "Dentists": ("studies-dentists", "/studies/dentists/"),
@@ -48,11 +48,19 @@ LINKS = [
     ("Main.dc.html#lab-notes", "/#studies"),
     ("Main.dc.html#studies", "/#studies"),
     ("MainV2.dc.html#studies", "/#studies"),  # Home v2 file name (Wineries, 2026-11-18)
+    ("MainV3.dc.html#studies", "/#studies"),  # Home v3 file name (2026-12-06)
+    ("MainV2.dc.html", "/"),
     ("Main.dc.html#commission", "/study/#request"),
     ("Main.dc.html", "/"),
     ("#lab-notes", "/#studies"),
     ("#commission", "/study/#request"),
 ] + [(f"{stem}.dc.html", url) for stem, (_, url) in PAGES.items()]
+
+# Pictures uploaded to the design canvas -> the same file in assets/img.
+# A canvas upload not listed here stops the conversion.
+IMAGES = {
+    "/_blob/5ef306fe7395d5f17315b78d3e07e169": "/assets/img/replay-niagara-wineries.webp",  # 2026-12-06
+}
 
 # Home: the findings signup form. The mockup has only the visible field and
 # button; assets/site.js needs the id, the field name, the hidden "website"
@@ -450,11 +458,14 @@ def convert(src: Path, unmapped: dict):
     if stem == "Dentists":
         # the two "Find your practice's report" buttons go to the report page
         body = re.sub(r'href="/studies/dentists/"(?=[^>]*>Find your practice\'s report<)', 'href="/report.html"', body)
-    if stem == "MainV2":
+    if stem == "MainV3":
         for old, new in HOME_FORM:
             if body.count(old) != 1:
                 raise SystemExit(f"{src.name}: signup form marker not found exactly once: {old!r}")
             body = body.replace(old, new)
+    for old, new in IMAGES.items():
+        body = body.replace(f'src="{old}"', f'src="{new}"')
+    assert "/_blob/" not in body, f"{src.name}: canvas image not listed in IMAGES"
     assert ".dc.html" not in body, f"{src.name}: unrewritten mockup link"
 
     # 2b. phone fit for the row charts (label | bar | value). The mockups give

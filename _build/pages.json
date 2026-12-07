@@ -11,7 +11,7 @@
       "scripts": ["/assets/site.js"],
       "findings_signup": "home",
       "head_partials": ["org-jsonld.html"],
-      "require": ["<a class=\"tile-link__other\" href=\"/replays/niagara-wineries/\">Watch the replay →</a>"]
+      "require": ["<a class=\"tile-link__other\" href=\"/replays/niagara-wineries/\"", ">Watch the replay →</a>"]
     },
     {
       "source": "study.html",
