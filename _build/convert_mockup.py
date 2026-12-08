@@ -40,6 +40,7 @@ PAGES = {
     "SeniorLiving": ("studies-senior-living", "/studies/senior-living/"),
     "SeniorLivingServices": ("studies-senior-living-services", "/studies/senior-living/services/"),
     "About": ("about", "/about/"),
+    "Press": ("press", "/press/"),  # press page for reporters (2026-12-07)
 }
 
 # href rewrites, applied in order (longest first so "Main.dc.html#x" wins over "Main.dc.html")
