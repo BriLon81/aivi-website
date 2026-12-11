@@ -91,6 +91,10 @@
 .slw .tap.l{left:0}
 .slw .tap.r{right:0;width:65%}
 .slw .card .cta,.slw .card a{position:relative;z-index:4}
+.slw .pz{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:600 12px var(--sans);letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(11,18,32,.75);color:#fff;opacity:0;transition:opacity .2s;z-index:6;pointer-events:none}
+.slw .held .pz{opacity:1}
+.slw .held .hint{opacity:0!important}
+.slw .story{-webkit-touch-callout:none;touch-action:manipulation}
 .slw .hint{position:absolute;bottom:12px;right:16px;font-size:12px;color:var(--ink3);z-index:5;transition:opacity .5s}
 @media (max-height:700px){.slw h2{font-size:25px}
 .slw .big{font-size:52px}
@@ -180,7 +184,7 @@
   </section>
 
   <div class="tap l" id="tl" aria-label="Back"></div><div class="tap r" id="tr" aria-label="Next"></div>
-  <div class="hint" id="hint">Tap to go on →</div>
+  <div class="hint" id="hint">Hold to pause · tap to go on →</div><div class="pz" aria-hidden="true">Paused</div>
 </div>
 </div>
 <script>{const s=document.getElementById('story');const f=()=>{const top=s.getBoundingClientRect().top+scrollY;s.style.height=Math.max(520,Math.min(820,innerHeight-top-8))+'px'};f();addEventListener('resize',f)}</script>
@@ -189,27 +193,45 @@
   const cards = [...document.querySelectorAll(".card")], story = document.getElementById("story"), bars = document.getElementById("bars");
   const DUR = [6500, 5000, 8500, 8000, 9000, 0];
   cards.forEach(() => { const s = document.createElement("span"); s.append(document.createElement("i")); bars.append(s); });
-  let k = -1, t0 = 0, raf = 0, paused = false;
+  let k = -1, t0 = 0, raf = 0, held = false, hidden = false, stopAt = 0, swallow = false, holdT = 0;
+  const paused = () => held || hidden;
   function show(i){
     k = Math.max(0, Math.min(cards.length - 1, i));
     cards.forEach((c, j) => c.classList.toggle("on", j === k));
     story.classList.toggle("dark", cards[k].classList.contains("ink"));
     [...bars.children].forEach((b, j) => { b.firstChild.style.width = j < k ? "100%" : "0"; });
     document.getElementById("hint").style.opacity = k === cards.length - 1 ? 0 : 1;
-    t0 = performance.now();
+    t0 = performance.now(); if (paused()) stopAt = t0;
   }
   function tick(now){
-    if (!paused && DUR[k]){
+    if (!paused() && DUR[k]){
       const u = Math.min(1, (now - t0) / DUR[k]); bars.children[k].firstChild.style.width = (u * 100) + "%";
       if (u >= 1) show(k + 1);
     } else if (!DUR[k]) bars.children[k].firstChild.style.width = "100%";
     raf = requestAnimationFrame(tick);
   }
-  document.getElementById("tr").addEventListener("click", () => show(k + 1));
-  document.getElementById("tl").addEventListener("click", () => show(k - 1));
+  // pause and resume keep the card's place: the time spent paused is added back
+  function stop(){ if (!paused()) stopAt = performance.now(); }
+  function go(){ if (!paused()) t0 += performance.now() - stopAt; }
+  function hold(on){ if (on === held) return; if (on) { stop(); held = true; } else { held = false; go(); } story.classList.toggle("held", held); }
+  // press and hold anywhere on a card pauses it; letting go carries on. A quick tap still moves on or back.
+  story.addEventListener("pointerdown", e => {
+    if (e.button > 0 || e.target.closest("a,button")) return;
+    swallow = false; clearTimeout(holdT);
+    holdT = setTimeout(() => { swallow = true; hold(true); }, 220);
+  });
+  const release = () => { clearTimeout(holdT); hold(false); };
+  ["pointerup", "pointercancel", "pointerleave"].forEach(n => story.addEventListener(n, release));
+  story.addEventListener("contextmenu", e => e.preventDefault());
+  const tap = d => e => { if (swallow) { swallow = false; e.preventDefault(); return; } show(k + d); };
+  document.getElementById("tr").addEventListener("click", tap(1));
+  document.getElementById("tl").addEventListener("click", tap(-1));
   document.getElementById("again").addEventListener("click", () => { cards.forEach(c => c.classList.remove("on")); setTimeout(() => show(0), 60); });
-  document.addEventListener("keydown", e => { if (e.key === "ArrowRight") show(k + 1); if (e.key === "ArrowLeft") show(k - 1); });
-  document.addEventListener("visibilitychange", () => { paused = document.hidden; if (!paused) t0 = performance.now() - 0; });
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") show(k + 1); if (e.key === "ArrowLeft") show(k - 1);
+    if (e.key === " " && document.activeElement === document.body) { e.preventDefault(); hold(!held); }
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { stop(); hidden = true; } else { hidden = false; go(); } });
   show(0); raf = requestAnimationFrame(tick);
   window.__story = {show, count: cards.length};
 }

@@ -76,6 +76,10 @@
 .slw .tap.l{left:0}
 .slw .tap.r{right:0;width:65%}
 .slw .card .cta,.slw .card a{position:relative;z-index:4}
+.slw .pz{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:600 12px var(--sans);letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:rgba(11,18,32,.75);color:#fff;opacity:0;transition:opacity .2s;z-index:6;pointer-events:none}
+.slw .held .pz{opacity:1}
+.slw .held .hint{opacity:0!important}
+.slw .story{-webkit-touch-callout:none;touch-action:manipulation}
 .slw .hint{position:absolute;bottom:12px;right:16px;font-size:12px;color:var(--ink3);z-index:5;transition:opacity .5s}
 @media (max-height:700px){.slw h2{font-size:25px}
 .slw .big{font-size:52px}
