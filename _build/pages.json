@@ -11,7 +11,7 @@
       "scripts": ["/assets/site.js"],
       "findings_signup": "home",
       "head_partials": ["org-jsonld.html"],
-      "require": ["<a class=\"tile-link__other\" href=\"/replays/niagara-wineries/\">Watch the replay →</a>"]
+      "require": ["<a class=\"tile-link__other\" href=\"/replays/niagara-wineries/\"", ">Watch the replay →</a>"]
     },
     {
       "source": "study.html",
@@ -61,7 +61,7 @@
       "out": "studies/car-insurance-ontario/index.html",
       "url": "/studies/car-insurance-ontario/",
       "title": "Car insurance in Ontario — AIVI Labs",
-      "description": "Ask AI about car insurance in Ontario, and it mentions brokers. Then it names insurers you buy from directly.",
+      "description": "Ask AI where to buy car insurance in Ontario. It mentions brokers, but rarely puts them first.",
       "scripts": ["/assets/site.js"],
       "findings_signup": "before-cta"
     },
@@ -103,6 +103,26 @@
       "require": ["<a href=\"/replays/niagara-wineries/\" class=\"fw-600\">Watch the replay →</a>", "/assets/img/replay-niagara-wineries.webp"]
     },
     {
+      "source": "studies-senior-living.html",
+      "out": "studies/senior-living/index.html",
+      "url": "/studies/senior-living/",
+      "title": "Where does AI send families looking for senior care? — AIVI Labs",
+      "description": "We asked AI how to find care for a parent in Tampa and Toronto. Then we recorded where each answer sent the family.",
+      "scripts": ["/assets/site.js"],
+      "findings_signup": "before-cta",
+      "extra_head": "<style>@media (max-width: 359px){div[style*=\"flex: 1 1 100%; padding: 24px\"]{padding:16px 12px!important}}</style>"
+    },
+    {
+      "source": "studies-senior-living-services.html",
+      "out": "studies/senior-living/services/index.html",
+      "url": "/studies/senior-living/services/",
+      "title": "How we classified the services AI named — AIVI Labs",
+      "description": "When an answer sent a family to a service, we sorted the service by what it says about itself on its own website.",
+      "extra_head": "<meta name=\"robots\" content=\"noindex\">\n<style>@media (max-width: 640px){.svc-wrap{padding:4px 16px 8px!important}.svc-wrap table,.svc-wrap tbody,.svc-wrap tr,.svc-wrap td{display:block;width:auto}.svc-wrap thead{display:none}.svc-wrap tr{padding:14px 0;border-bottom:1px solid #E1E6EF}.svc-wrap tr:last-child{border-bottom:none}.svc-wrap td{padding:3px 0!important;border-bottom:none!important;white-space:normal!important}.svc-wrap td:nth-child(2)::before{content:\"Counted as: \";color:#5B6478}.svc-wrap td:nth-child(4)::before{content:\"Checked: \"}}</style>",
+      "sitemap": false,
+      "require": ["class=\"svc-wrap\""]
+    },
+    {
       "source": "replays-niagara-wineries.html",
       "out": "replays/niagara-wineries/index.html",
       "url": "/replays/niagara-wineries/",
@@ -126,6 +146,13 @@
       "url": "/about/",
       "title": "About AIVI Labs",
       "description": "AIVI Labs asks AI assistants what your customers ask, again and again, and records which businesses get mentioned."
+    },
+    {
+      "source": "press.html",
+      "out": "press/index.html",
+      "url": "/press/",
+      "title": "Press — AIVI Labs",
+      "description": "Writing about AI and how people find businesses? You're welcome to quote our published studies."
     },
     {
       "source": "report.html",
