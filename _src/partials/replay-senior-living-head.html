@@ -41,7 +41,7 @@
 .slw .on .typing{opacity:1}
 .slw .slchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .slw .slchips span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:500;opacity:0;transform:scale(.8);transition:all .4s}
-.slw .on .chips span{opacity:1;transform:none}
+.slw .on .slchips span{opacity:1;transform:none}
 .slw .big{font:600 64px/1 var(--serif);letter-spacing:-.02em}
 .slw .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .slw .two h3{margin:0 0 8px;font:600 18px var(--serif)}
@@ -66,7 +66,7 @@
 .slw .fl{display:block;height:100%;width:0;background:var(--g);border-radius:6px;transition:width .9s cubic-bezier(.2,.7,.2,1) .4s}
 .slw .on .fl{width:var(--w)}
 .slw .v{font:600 14px var(--sans);color:var(--ink);text-align:right}
-.slw .v.z{color:#b4232a}
+.slw .v.z{color:var(--ink)}
 .slw .cta{margin-top:auto;display:flex;flex-direction:column;gap:10px}
 .slw .cta a,.slw .cta button{display:block;text-align:center;font:600 16px var(--sans);padding:14px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
 .slw .cta .go{background:var(--g2);color:var(--ink)}
@@ -82,9 +82,8 @@
 .slw .num{font-size:30px}
 .slw .card{padding-top:56px}}
 @media (prefers-reduced-motion:reduce){.slw *{transition:none!important;animation:none!important}}
-.slw{display:flex;justify-content:center;padding:24px 0 8px;background:#e9e6df;height:auto}
-.slw .story{height:min(calc(100svh - 96px),820px);min-height:560px}
+.slw{display:flex;justify-content:center;padding:24px 0 24px;background:#e9e6df;height:auto}
+@media (max-width:700px){.slw{padding:8px 0 16px}}
+.slw .story{height:min(calc(100svh - 96px),820px);min-height:520px}
 .slw .sl-after{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:20px 16px 8px}
-.rp-after{box-sizing:border-box;max-width:1328px;margin:0 auto;padding:20px 24px 56px;display:flex;flex-wrap:wrap;gap:12px 16px;justify-content:center}
-@media (max-width:700px){.rp-after{padding:16px 18px 44px}.rp-after .btn{flex:1 1 100%;justify-content:center}}
 </style>
