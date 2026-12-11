@@ -54,7 +54,7 @@ a:hover { color: var(--green-deep); }
 .site-header__in { max-width: var(--width-page); margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
 .logo svg { display: block; }
-.wordmark { font-family: var(--font-mono); font-weight: 500; font-size: 21px; letter-spacing: -0.01em; color: var(--ink); }
+.wordmark { font-family: var(--font-mono); font-weight: 500; font-size: 21px; letter-spacing: -0.01em; word-spacing: -0.35em; color: var(--ink); }
 .wordmark b { font-weight: inherit; color: var(--green); }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; }
 .site-nav a { color: var(--ink-2); text-decoration: none; }
