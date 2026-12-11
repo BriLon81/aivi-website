@@ -7,7 +7,7 @@
       "out": "index.html",
       "url": "/",
       "title": "AIVI Labs — Know exactly what AI says about your business",
-      "description": "We ask AI what your customers ask, and publish what it says. Studies of what ChatGPT, Claude, Gemini, Perplexity and Google say about businesses.",
+      "description": "Which businesses does AI mention? We ask, again and again, and count. Studies of what ChatGPT, Claude, Gemini, Perplexity and Google say about businesses.",
       "scripts": ["/assets/site.js"],
       "findings_signup": "home",
       "head_partials": ["org-jsonld.html"],
