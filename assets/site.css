@@ -71,6 +71,8 @@ a:hover { color: var(--green-deep); }
   .site-nav .btn--nav { padding: 9px 16px; }
   /* Home only: the hero repeats this button just below, so hide the header copy on phones (Brian, 12 Dec) */
   body:has(.home-hero-cta) .site-nav .btn--nav { display: none; }
+  /* Every other page: the first band's 72-80px top gap looked empty under the header on phones (Brian, 12 Dec); match the home hero's ~36px */
+  main > section:first-child > .wrap.pt-72:first-child, main > section:first-child > .wrap.pt-80:first-child { padding-top: 32px; }
 }
 
 /* ---- footer -------------------------------------------------------------- */
