@@ -40,6 +40,7 @@ PAGES = {
     "SeniorLiving": ("studies-senior-living", "/studies/senior-living/"),
     "SeniorLivingServices": ("studies-senior-living-services", "/studies/senior-living/services/"),
     "About": ("about", "/about/"),
+    "Insurance": ("studies-car-insurance-ontario", "/studies/car-insurance-ontario/"),  # 2026-12-06
     "Press": ("press", "/press/"),  # press page for reporters (2026-12-07)
 }
 
