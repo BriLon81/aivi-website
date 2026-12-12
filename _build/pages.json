@@ -7,7 +7,7 @@
       "out": "index.html",
       "url": "/",
       "title": "AIVI Labs — Know exactly what AI says about your business",
-      "description": "We ask AI what your customers ask, and publish what it says. Studies of what ChatGPT, Claude, Gemini, Perplexity and Google say about businesses.",
+      "description": "Which businesses does AI mention? We ask thousands of times, and count. Studies of what ChatGPT, Claude, Gemini, Perplexity and Google say about businesses.",
       "scripts": ["/assets/site.js"],
       "findings_signup": "home",
       "head_partials": ["org-jsonld.html"],
@@ -111,6 +111,8 @@
       "scripts": ["/assets/site.js"],
       "findings_signup": "before-cta",
       "extra_head": "<style>@media (max-width: 359px){div[style*=\"flex: 1 1 100%; padding: 24px\"]{padding:16px 12px!important}}</style>"
+,
+      "require": ["<a href=\"/replays/senior-living/\" class=\"fw-600\">Watch the story →</a>", "/assets/img/replay-senior-living.webp"]
     },
     {
       "source": "studies-senior-living-services.html",
@@ -130,6 +132,15 @@
       "description": "We asked four AIs the same 16 questions about visiting Niagara-on-the-Lake wineries, 24 times each.",
       "head_partials": ["replay-niagara-wineries-head.html"],
       "require": ["These counts come from one set of 16 questions asked November 13–15, 2026.", "Read the study →"]
+    },
+    {
+      "source": "replays-senior-living.html",
+      "out": "replays/senior-living/index.html",
+      "url": "/replays/senior-living/",
+      "title": "Where AI sends families: senior living in Tampa and Toronto, in six cards — AIVI Labs",
+      "description": "We asked AI how to find care for a parent in Tampa and Toronto. Then we recorded where each answer sent the family.",
+      "head_partials": ["replay-senior-living-head.html"],
+      "require": ["Counts from one set of questions, asked November 1–3, 2026.", "Read the full study"]
     },
     {
       "source": "lab-coke-or-pepsi.html",

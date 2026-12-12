@@ -504,6 +504,12 @@ def convert(src: Path, unmapped: dict):
         return out + f"{after}>"
     body = TAG_RE.sub(repl, body)
 
+    if stem == "MainV3":
+        # hero button: the header hides its own copy on phones when this is present (site.css, 12 Dec)
+        if 'class="btn btn--primary"' not in body:
+            raise SystemExit(f"{src.name}: hero button not found")
+        body = body.replace('class="btn btn--primary"', 'class="btn btn--primary home-hero-cta"', 1)
+
     out = OUT_DIR / f"{slug}.html"
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     out.write_text(body.strip() + "\n", encoding="utf-8", newline="\n")
