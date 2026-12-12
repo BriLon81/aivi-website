@@ -69,6 +69,8 @@ a:hover { color: var(--green-deep); }
   .site-header__in { padding: 12px 16px; gap: 10px 16px; }
   .site-nav { gap: 6px 20px; font-size: 15px; }
   .site-nav .btn--nav { padding: 9px 16px; }
+  /* Home only: the hero repeats this button just below, so hide the header copy on phones (Brian, 12 Dec) */
+  body:has(.home-hero-cta) .site-nav .btn--nav { display: none; }
 }
 
 /* ---- footer -------------------------------------------------------------- */
