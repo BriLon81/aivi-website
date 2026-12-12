@@ -220,7 +220,7 @@
   <section class="notes">
     <h2>How to read this</h2>
     <div class="cols">
-      <p><strong>A dot is an AI answer, not a person or a customer.</strong> Each row is one AI, and each box has a slot for every answer that AI gave. When an answer mentions more than one way to buy, its dot splits, and one piece fills a slot in each of those boxes. So a full box means every answer from that AI mentioned that way to buy.</p>
+      <p><strong>A dot is an AI answer, not a person or a customer.</strong> Each row is one AI, and each box has a slot for every answer that AI gave. An answer that mentions more than one way to buy fills a slot in each of those boxes. So a full box means every answer from that AI mentioned that way to buy.</p>
       <p>“Mentioned” means the answer offered it as a way to buy. A passing word doesn’t count. Being mentioned doesn’t mean being the best, and we don’t say which way of buying is better.</p>
       <p id="nMethod"></p>
       <p>In the websites view, the first five boxes are the websites the five AIs listed most: each one is the top website for one AI. The last box takes every answer that listed any other website, including local brokerages, whose names we don’t publish. Each row is one AI, with a slot for every answer it gave to all nine questions. An answer that listed no website at all doesn’t land in any box.</p>
@@ -462,7 +462,7 @@
           row.innerHTML = `<button class="primary" type="button" data-go="0">Now ask who has the cheapest →</button>`;
         } else if (wq === 0){
           const c0 = byAi(0), c4 = byAi(4);
-          A.textContent = "Ask who has the cheapest, and brokers come up far less often.";
+          A.textContent = `Ask who has the cheapest, and brokers come up far less often: in ${oneIn(b, N)} answers.`;
           Sm.textContent = `${fmt(b)} of ${fmt(N)} answers mentioned a broker. ChatGPT: ${c0.filter(a => a.ways[1]).length} of ${c0.length}. Google’s AI Overview: ${c4.filter(a => a.ways[1]).length} of ${c4.length}. Gemini and Perplexity still mentioned brokers most of the time. ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="src">See the websites the answers listed →</button><button class="ghost" type="button" data-go="3">Now ask where should I get it</button>`;
         } else if (wq === "all"){
@@ -526,7 +526,7 @@
   ].map(c => { const i = SD.sites.findIndex(s => s[3] === c.dom); const [label, g, desc] = SD.sites[i]; return {...c, i, label, desc}; });
   const NFIVE = SCOLS.length, FIVE = new Set(SCOLS.map(c => c.i));
   const NSITES = SD.sites.length - 1 + (+SD.sites[SD.tail][2].split(" ")[0] || 0);   // websites with 10+ answers, plus the small ones
-  SCOLS.push({other: true, short: ["Other", "websites"], label: "Other websites", kind: `${fmt(NSITES - NFIVE)} more`, desc: `Any of the ${fmt(NSITES - NFIVE)} other websites the answers listed`});
+  SCOLS.push({other: true, short: ["Other", "websites"], label: "Other websites", kind: `all ${fmt(NSITES - NFIVE)} others`, desc: `Any of the ${fmt(NSITES - NFIVE)} other websites the answers listed`});
   function srcView(){
     const tall = isTall();
     const NC = SCOLS.length;
