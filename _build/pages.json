@@ -63,7 +63,8 @@
       "title": "Car insurance in Ontario — AIVI Labs",
       "description": "Ask AI where to buy car insurance in Ontario. It mentions brokers, but rarely puts them first.",
       "scripts": ["/assets/site.js"],
-      "findings_signup": "before-cta"
+      "findings_signup": "before-cta",
+      "require": ["<a href=\"/replays/car-insurance-ontario/\" class=\"fw-600\">Watch the replay →</a>", "/assets/img/replay-car-insurance-ontario.webp"]
     },
     {
       "source": "studies-injury-law-ontario.html",
@@ -132,6 +133,15 @@
       "description": "We asked four AIs the same 16 questions about visiting Niagara-on-the-Lake wineries, 24 times each.",
       "head_partials": ["replay-niagara-wineries-head.html"],
       "require": ["These counts come from one set of 16 questions asked November 13–15, 2026.", "Read the study →"]
+    },
+    {
+      "source": "replays-car-insurance-ontario.html",
+      "out": "replays/car-insurance-ontario/index.html",
+      "url": "/replays/car-insurance-ontario/",
+      "title": "Car insurance in Ontario: AI answers, replayed — AIVI Labs",
+      "description": "Ask AI where to buy car insurance. Where does it send you?",
+      "head_partials": ["replay-car-insurance-ontario-head.html"],
+      "require": ["Each dot is one real AI answer.", "Read the study →"]
     },
     {
       "source": "replays-senior-living.html",
