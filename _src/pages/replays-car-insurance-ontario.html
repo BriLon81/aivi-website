@@ -10,10 +10,10 @@
       <div>
         <p class="kicker">Car insurance in Ontario</p>
         <h1>Ask AI where to buy car insurance. Where does it send you?</h1>
-        <p class="lede">Each dot is one real AI answer. It lands in every way to buy that the answer mentioned.</p>
+        <p class="lede">Each dot is one real AI answer. An answer that mentions a broker and an insurance company shows up in both boxes.</p>
       </div>
       <div class="tally">
-        <div class="stat"><b><i id="wDone">0</i> <small>of <i id="wTotal">0</i></small></b><span>Answers shown so far</span></div>
+        <div class="stat"><b><i id="wDone">0</i> <small>of <i id="wTotal">0</i></small></b><span>Answers shown</span></div>
         <div class="stat"><b id="wBrk">0</b><span>Mentioned a broker</span></div>
       </div>
     </header>
@@ -35,7 +35,7 @@
       <div class="card" id="wCard" hidden></div>
     </div>
     <div class="endcard" id="wEnd" aria-live="polite"><p class="big" id="wEndA"></p><p class="small" id="wEndS"></p><div class="row" id="wEndRow"></div></div>
-    <p class="hint">Tap or click a box to see the companies named most often.</p>
+    <p class="hint">Tap a box to see the companies named most often.</p>
   </section>
 
   <section id="vsrc" hidden>
@@ -43,10 +43,10 @@
       <div>
         <p class="kicker">Car insurance in Ontario</p>
         <h1>Which websites does each AI list?</h1>
-        <p class="lede">Each dot is one real AI answer. It lands on each website the answer listed as a source.</p>
+        <p class="lede">Each dot is one real AI answer. It shows up on every website the answer listed. This view covers all nine questions, so each AI has more answers than in the ways-to-buy view.</p>
       </div>
       <div class="tally">
-        <div class="stat"><b><i id="sDone">0</i> <small>of <i id="sTotal">0</i></small></b><span>Answers shown so far</span></div>
+        <div class="stat"><b><i id="sDone">0</i> <small>of <i id="sTotal">0</i></small></b><span>Answers shown</span></div>
         <div class="stat"><b id="sCit">0</b><span>Listed Rates.ca</span></div>
       </div>
     </header>
@@ -54,22 +54,22 @@
       <div class="key" id="sKey"></div>
       <div class="controls"><button class="ghost" id="sPause" type="button">Pause</button><button class="primary" id="sReplay" type="button">Replay</button></div>
     </div>
+    <p class="favnote" id="sFav" hidden><span class="box"></span>Outlined: the single website each AI listed most. The last column lumps all other websites together.</p>
     <div class="stage" id="sStage">
       <canvas id="sC" aria-label="Animated replay: each AI answer lands on the websites it listed, one row per AI"></canvas>
       <div class="card" id="sCard" hidden></div>
     </div>
-    <p class="favnote" id="sFav" hidden><span class="box"></span>Outlined: the website each AI listed most. “Other websites” isn’t one website, so it doesn’t count.</p>
     <div class="endcard" id="sEnd" aria-live="polite"><p class="big" id="sEndA"></p><p class="big" id="sEndB"></p><p class="small" id="sEndS"></p><div class="row"><button class="primary" type="button" data-view="ways">Back to the ways to buy</button></div></div>
-    <p class="hint">Tap or click a box to see that website’s numbers.</p>
+    <p class="hint">Tap a box to see that website’s numbers.</p>
   </section>
 
   <section class="notes">
     <h2>How to read this</h2>
     <div class="cols">
-      <p><strong>A dot is an AI answer, not a person or a customer.</strong> Each row is one AI, and each box has a slot for every answer that AI gave. An answer that mentions more than one way to buy fills a slot in each of those boxes. So a full box means every answer from that AI mentioned that way to buy.</p>
-      <p>“Mentioned” means the answer offered it as a way to buy. A passing word doesn’t count. Being mentioned doesn’t mean being the best, and we don’t say which way of buying is better.</p>
+      <p><strong>A dot is one AI answer, not a person.</strong> Each row is one AI, and each box has a slot for every answer it gave. An answer that mentions several ways to buy fills a slot in each.</p>
+      <p>“Mentioned” means the answer offered it as a way to buy. Being mentioned doesn’t mean being the best.</p>
       <p id="nMethod"></p>
-      <p>In the websites view, the first five boxes are the websites the five AIs listed most: each one is the top website for one AI. The last box takes every answer that listed any other website, including local brokerages, whose names we don’t publish. Each row is one AI, with a slot for every answer it gave to all nine questions. An answer that listed no website at all doesn’t land in any box.</p>
+      <p>In the websites view, each named box is one AI’s top website. “Other websites” takes any other site, including local brokerages, whose names we don’t publish.</p>
       <p>From the study <a href="/studies/car-insurance-ontario/">Car insurance in Ontario</a> by AIVI Labs.</p>
     </div>
   </section>
@@ -232,7 +232,7 @@
     card.style.top = Math.max(8, Math.min(sh - ch - 8, y - ch / 2)) + "px";
   }
   function aiRows(counts, totals){
-    return counts.map((c, k) => `<div class="r"><span>${SHORT[k]}</span><div class="t"><i style="width:${totals[k] ? 100 * c / totals[k] : 0}%;background:${PAL[k]}"></i></div><b>${c} of ${totals[k]}</b></div>`).join("");
+    return counts.map((c, k) => `<div class="r"><span>${SHORT[k]}</span><div class="t"><i style="width:${totals[k] ? 100 * c / totals[k] : 0}%;background:${PAL[k]}"></i></div><b>${totals[k] ? pct(c, totals[k]) : "–"}</b></div>`).join("");
   }
 
   // ======================= view 1: ways to buy =======================
@@ -266,13 +266,13 @@
     const src = PN.map((_, k) => tall ? {x: 12, y: L.top + k * L.rowH + 8} : {x: 40, y: cellY(k) + ROWS * SP / 2});
     const per = PILES.map((_, i) => set.filter(a => a.ways[i]).length);
     const perAi = PN.map((_, k) => PILES.map((_, i) => set.filter(a => a.p === k && a.ways[i]).length));
-    const ghost = wPrev && wPrev.q !== wq ? wPrev : null;
+    const ghost = null; // dashed baseline dropped 14 Dec: readers found it hard to follow
     set.forEach(a => { a.t = [0, 1, 2].filter(i => a.ways[i]).map(i => a.p * 3 + i); });
     $("wTotal").textContent = fmt(N); $("wDone").textContent = "0"; $("wBrk").textContent = "0";
     $("wAsk").textContent = wq === "all" ? "Four everyday car insurance questions, none of them about brokers" : WD.questions[wq];
     document.querySelectorAll("#vways .qpick button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.q === String(wq))));
     $("wEnd").classList.remove("on"); $("wCard").hidden = true; $("wPause").textContent = "Pause";
-    $("wGhost").hidden = !ghost; if (ghost) $("wGhost").textContent = ghost.q === "all" ? "Dashed lines: how far each box filled for all four car questions" : `Dashed lines: how far each box filled when we asked “${ghost.label}”`;
+    $("wGhost").hidden = !ghost; if (ghost) $("wGhost").textContent = "Dashed line in each box: the share for all four questions together";
     // the empty slots, drawn once
     const dprS = Math.min(tall ? 3 : 2, window.devicePixelRatio || 1);
     const empty = document.createElement("canvas"); empty.width = L.W * dprS; empty.height = H * dprS;
@@ -303,21 +303,21 @@
         const end = $("wEnd"), A = $("wEndA"), Sm = $("wEndS"), row = $("wEndRow");
         const byAi = k => set.filter(a => a.p === k), b = per[1];
         if (wq === 3){
-          A.textContent = "Ask where to get car insurance, and nearly every answer mentions a broker as one way to buy.";
-          Sm.textContent = `Most of them also mentioned buying from an insurance company (${fmt(per[0])} of ${fmt(N)}), so a broker was usually one choice among others. A broker: ${fmt(b)} of ${fmt(N)} answers. Each dot was one AI answer, ${D.date}.`;
+          A.textContent = "Ask where to get it, and nearly every answer mentions a broker as one way to buy.";
+          Sm.textContent = `Most also mentioned an insurance company, so a broker was usually one choice among several. ${fmt(N)} answers, ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="0">Now ask who has the cheapest →</button>`;
         } else if (wq === 0){
           const c0 = byAi(0), c4 = byAi(4);
-          A.textContent = `Ask who has the cheapest, and brokers come up far less often: in ${oneIn(b, N)} answers.`;
-          Sm.textContent = `${fmt(b)} of ${fmt(N)} answers mentioned a broker. ChatGPT: ${c0.filter(a => a.ways[1]).length} of ${c0.length}. Google’s AI Overview: ${c4.filter(a => a.ways[1]).length} of ${c4.length}. Gemini and Perplexity still mentioned brokers most of the time. ${D.date}.`;
+          A.textContent = `Ask who is cheapest, and brokers come up far less often: ${pct(b, N)} of answers, against ${pct(q3B, q3N)} for “where should I get it?”`;
+          Sm.textContent = `Gemini and Perplexity still mentioned brokers most of the time. ${fmt(N)} answers, ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="src">See the websites the answers listed →</button><button class="ghost" type="button" data-go="3">Now ask where should I get it</button>`;
         } else if (wq === "all"){
-          A.textContent = `${cap(oneIn(per[0], N))} answers mentioned buying from an insurance company. ${cap(oneIn(per[1], N))} mentioned a broker.`;
-          Sm.textContent = `Out of ${fmt(N)} answers to the four main car questions: an insurance company ${fmt(per[0])}, a broker ${fmt(per[1])}, a comparison site ${fmt(per[2])}. ${D.date}.`;
+          A.textContent = `${pct(per[0], N)} of answers mentioned an insurance company, and ${pct(per[1], N)} a broker.`;
+          Sm.textContent = `${fmt(N)} answers to four everyday car questions, ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="0">Now ask only who has the cheapest →</button><button class="ghost" type="button" data-go="src">See the websites the answers listed</button>`;
         } else {
           { const s = oneIn(per[1], N); A.textContent = `${cap(s)} ${s === "nearly every" ? "answer" : "answers"} mentioned a broker as one way to buy.`; }
-          Sm.textContent = `Out of ${fmt(N)} answers: an insurance company ${fmt(per[0])}, a broker ${fmt(per[1])}, a comparison site ${fmt(per[2])}. ${D.date}.`;
+          Sm.textContent = `${fmt(N)} answers, ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="0">Now ask who has the cheapest →</button><button class="ghost" type="button" data-go="src">See the websites the answers listed</button>`;
         }
         end.classList.add("on"); $("wPause").textContent = "Pause";
@@ -336,24 +336,25 @@
     return eng;
   }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const pct = (k, n) => { const v = 100 * k / n; return (v > 0 && v < 1 ? "<1" : String(Math.round(v))) + "%"; };
+  const q3N = allWays.filter(a => a.q === 3).length, q3B = allWays.filter(a => a.q === 3 && a.ways[1]).length;
   function pileCard(i, set, x, y, tall){
     const pl = PILES[i], card = $("wCard");
     const tot = PN.map((_, k) => set.filter(a => a.p === k).length), got = PN.map((_, k) => set.filter(a => a.p === k && a.ways[i]).length);
     const inPile = set.filter(a => a.ways[i]), n = inPile.length;
-    const cnt = {}; inPile.forEach(a => a.nm.forEach(j => { const [nm, kind] = WD.names[j]; if (pl.kinds.includes(kind)) cnt[nm] = (cnt[nm] || 0) + 1; }));
+    const cnt = {}; set.forEach(a => a.nm.forEach(j => { const [nm, kind] = WD.names[j]; if (pl.kinds.includes(kind)) cnt[nm] = (cnt[nm] || 0) + 1; }));
     const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, i === 1 ? 4 : 5);
-    let names = top.map(([nm, c]) => `<div class="n"><span>${esc(nm)}</span><b>${c} of ${n}</b></div>`).join("");
-    let note = "";
+    const NA = set.length; let rows = top.slice(); let note = "";
     if (i === 1){
-      const loc = inPile.filter(a => a.loc).length;
-      const none = inPile.filter(a => !a.loc && !a.nm.some(j => WD.names[j][1] === "brokerage_network")).length;
-      if (loc) names += `<div class="n"><span>A local brokerage (names not published)</span><b>${loc} of ${n}</b></div>`;
-      note = `<p class="note">${none} of these ${n} answers said “a broker” without naming any brokerage.</p>`;
+      const loc = set.filter(a => a.loc).length;
+      if (loc) rows.push(["A local brokerage (names not published)", loc]);
+      rows.sort((a, b) => b[1] - a[1]);
     }
+    const names = rows.map(([nm, c]) => `<div class="n"><span>${esc(nm)}</span><b>${pct(c, NA)}</b></div>`).join("");
     const qlabel = wq === "all" ? "the four car questions" : "this question";
     card.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h3>${pl.title}</h3><p class="sub">Answers to ${qlabel} that mentioned ${pl.what} as a way to buy</p>`
       + `<p class="lbl">Each AI</p>${aiRows(got, tot)}`
-      + (n ? `<p class="lbl">Named most often as a place to buy, in these ${n} answers</p>${names}${note}` : "");
+      + (n ? `<p class="lbl">Named most in the answer text (not as sources), share of all ${fmt(NA)} answers</p>${names}${note}` : "");
     card.querySelector(".x").onclick = () => { card.hidden = true; };
     placeCard(card, $("wStage"), x, y, tall);
   }
@@ -423,9 +424,9 @@
       onDone(){
         showFav = true; eng.redraw(); $("sFav").hidden = false;
         const favs = PN.map((_, k) => `${PN[k]}: ${SCOLS[fav[k]].label}, ${fmt(perAi[k][fav[k]])} of ${fmt(nAi[k])}`).join(". ");
-        $("sEndA").textContent = "Each AI had a different top website.";
-        $("sEndB").textContent = `Across all five AIs, the website listed most was a comparison site, Rates.ca: in ${oneIn(ratesAll, total)} answers.`;
-        $("sEndS").textContent = `Each AI's most-listed website, out of its answers to all nine questions: ${favs}. Rates.ca: ${fmt(ratesAll)} of ${fmt(total)} answers. ${D.date}.`;
+        $("sEndA").textContent = "Each AI had its own top website, outlined.";
+        $("sEndB").textContent = `Overall, across all five AIs, Rates.ca, a comparison site, was listed most: in ${oneIn(ratesAll, total)} answers.`;
+        $("sEndS").textContent = `${fmt(total)} answers to all nine questions, ${D.date}.`;
         $("sEnd").classList.add("on");
       },
     });
@@ -437,7 +438,7 @@
       if (hit < 0){ $("sCard").hidden = true; return; }
       const c = SCOLS[hit], card = $("sCard"), n = answers.filter(a => a.has[hit]).length;
       const got = PN.map((_, k) => perAi[k][hit]);
-      card.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h3>${esc(c.label)}</h3><p class="sub">${esc(c.desc)}${c.dom ? " · " + esc(c.dom) : ""}</p><p class="sub" style="color:var(--ink)">Listed in ${fmt(n)} of ${fmt(total)} answers (${oneIn(n, total)})</p><p class="lbl">Each AI's answers</p>${aiRows(got, nAi)}`;
+      card.innerHTML = `<button class="x" type="button" aria-label="Close">×</button><h3>${esc(c.label)}</h3><p class="sub">${esc(c.desc)}${c.dom ? ` · <a class="quiet" href="https://${esc(c.dom)}/" target="_blank" rel="noopener">${esc(c.dom)}</a>` : ""}</p><p class="sub" style="color:var(--ink)">Listed in ${fmt(n)} of ${fmt(total)} answers (${oneIn(n, total)})</p><p class="lbl">Each AI's answers</p>${aiRows(got, nAi)}`;
       card.querySelector(".x").onclick = () => { card.hidden = true; };
       placeCard(card, $("sStage"), ev.clientX - st.left, ev.clientY - st.top, tall);
     };
@@ -448,7 +449,7 @@
   // on the website, the site header sticks to the top of the window: scroll a little further so it does not cover the view
   const barH = () => { const h = document.querySelector(".site-header"); return h && getComputedStyle(h).position === "sticky" ? h.offsetHeight : 0; };
   $("wKey").innerHTML = keyHTML(); $("sKey").innerHTML = keyHTML();
-  $("nMethod").textContent = `We asked five AIs nine insurance questions on ${D.date}, as if from Toronto, Ottawa, London and Brampton. The ways-to-buy view shows the four main car questions. The websites view shows all ${fmt(D.sources.answers.length)} answers to all nine questions. Google’s AI Overview counts only the times Google showed one.`;
+  $("nMethod").textContent = `We asked five AIs nine insurance questions on ${D.date}, as if from Toronto, Ottawa, London and Brampton. The ways-to-buy view uses the four everyday car questions; the websites view uses all nine.`;
   let view = "ways";
   function startWays(autoplay){
     wStop(); if (wEng) wEng.stop();
