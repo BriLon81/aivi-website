@@ -222,7 +222,7 @@
       <div>
         <p class="kicker">Car insurance in Ontario</p>
         <h1>Which websites does each AI list?</h1>
-        <p class="lede">Each dot is one real AI answer. It shows up on every website the answer listed. This view covers all nine questions, so each AI has more answers than in the ways-to-buy view.</p>
+        <p class="lede">Each dot is one real AI answer, and shows up on every website that answer listed. This view covers all nine questions, so each AI assistant has more answers here than in the ways-to-buy view.</p>
       </div>
       <div class="tally">
         <div class="stat"><b><i id="sDone">0</i> <small>of <i id="sTotal">0</i></small></b><span>Answers shown</span></div>
@@ -245,10 +245,10 @@
   <section class="notes">
     <h2>How to read this</h2>
     <div class="cols">
-      <p><strong>A dot is one AI answer, not a person.</strong> Each row is one AI, and each box has a slot for every answer it gave. An answer that mentions several ways to buy fills a slot in each.</p>
-      <p>“Mentioned” means the answer offered it as a way to buy. Being mentioned doesn’t mean being the best.</p>
+      <p><strong>A dot is one AI answer, not a person.</strong> Each row is one AI assistant, and each box has a slot for every answer that AI assistant gave. An answer that mentions several ways to buy fills a slot in each of those boxes.</p>
+      <p>“Mentioned” means the answer offered that kind of business as a way to buy. Being mentioned doesn’t mean being the best.</p>
       <p id="nMethod"></p>
-      <p>In the websites view, each named box is one AI’s top website. “Other websites” takes any other site, including local brokerages, whose names we don’t publish.</p>
+      <p>In the websites view, each named box is one AI’s top website. “Other websites” covers every other website, including local brokerages, whose names we don’t publish.</p>
       <p>From the study <a href="/studies/car-insurance-ontario/">Car insurance in Ontario</a> by AIVI Labs.</p>
     </div>
   </section>
@@ -488,11 +488,11 @@
         const byAi = k => set.filter(a => a.p === k), b = per[1];
         if (wq === 3){
           A.textContent = "Ask where to get it, and nearly every answer mentions a broker as one way to buy.";
-          Sm.textContent = `Most also mentioned an insurance company, so a broker was usually one choice among several. ${fmt(N)} answers, ${D.date}.`;
+          Sm.textContent = `Most of these answers also mentioned an insurance company, so a broker was usually one choice among several. ${fmt(N)} answers, ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="0">Now ask who has the cheapest →</button>`;
         } else if (wq === 0){
           const c0 = byAi(0), c4 = byAi(4);
-          A.textContent = `Ask who is cheapest, and brokers come up far less often: ${pct(b, N)} of answers, against ${pct(q3B, q3N)} for “where should I get it?”`;
+          A.textContent = `Ask who is cheapest, and brokers are mentioned far less often: in ${pct(b, N)} of answers, against ${pct(q3B, q3N)} of answers to “where should I get it?”`;
           Sm.textContent = `Gemini and Perplexity still mentioned brokers most of the time. ${fmt(N)} answers, ${D.date}.`;
           row.innerHTML = `<button class="primary" type="button" data-go="src">See the websites the answers listed →</button><button class="ghost" type="button" data-go="3">Now ask where should I get it</button>`;
         } else if (wq === "all"){
@@ -609,7 +609,7 @@
         showFav = true; eng.redraw(); $("sFav").hidden = false;
         const favs = PN.map((_, k) => `${PN[k]}: ${SCOLS[fav[k]].label}, ${fmt(perAi[k][fav[k]])} of ${fmt(nAi[k])}`).join(". ");
         $("sEndA").textContent = "Each AI had its own top website, outlined.";
-        $("sEndB").textContent = `Overall, across all five AIs, Rates.ca, a comparison site, was listed most: in ${oneIn(ratesAll, total)} answers.`;
+        $("sEndB").textContent = `Rates.ca, a comparison site, was the website listed most across all five AI assistants: in ${oneIn(ratesAll, total)} answers.`;
         $("sEndS").textContent = `${fmt(total)} answers to all nine questions, ${D.date}.`;
         $("sEnd").classList.add("on");
       },
