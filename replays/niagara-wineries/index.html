@@ -257,7 +257,7 @@
     </div>
   </div>
   <div class="rp-caveat" id="caveat" hidden>
-    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are a first read, not a margin-checked rate, and AI answers change.</p>
+    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are early counts, without the accuracy check a paid study gets, and AI answers change.</p>
     <p class="rp-caveat__cta">Want this measured properly for your business? <a href="/study/">Get your own study →</a></p>
   </div>
   <section class="notes">
@@ -317,7 +317,7 @@
     </div>
   </div>
   <div class="rp-caveat" id="caveat" hidden>
-    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are a first read, not a margin-checked rate, and AI answers change.</p>
+    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are early counts, without the accuracy check a paid study gets, and AI answers change.</p>
     <p class="rp-caveat__cta">Want this measured properly for your business? <a href="/study/">Get your own study →</a></p>
   </div>
   <section class="notes">
@@ -696,7 +696,7 @@ wineries: function(D, ctl){
       const y0 = 232;
       dx.textAlign = "left"; dx.font = `400 13.5px ${SANS}`; dx.fillStyle = INK3;
       dx.fillText(`Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top.`, x00, y0 + gh + 52);
-      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These counts are a first read: they have not been through the margin check a sold study gets.`, x00, y0 + gh + 72);
+      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These are early counts, without the accuracy check a paid study gets.`, x00, y0 + gh + 72);
     }
     if (TALL){
       const sum = fmt(counts.reduce((a, b) => a + b, 0));
@@ -769,7 +769,7 @@ wineries: function(D, ctl){
   $("lede").textContent = `We asked ${["", "one", "two", "three", "four", "five", "six"][plats.length] || plats.length} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer, which splits and flies to every winery that answer mentioned.`;
   ledeAll = $("lede").textContent;
   $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to 16 questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; we asked the questions in eight sessions over three days. Counts here cover these four AIs only.`;
-  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These counts are a first read: they have not been through the margin check a sold study gets.`;
+  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These are early counts, without the accuracy check a paid study gets.`;
   $("endA").textContent = `${fmt(total)} answers from four AIs, ${dateText}.`;
   $("endB").textContent = `${fmt(closedTotal)} mentioned a winery that has closed.`;
   $("replay").addEventListener("click", () => { if (detail) openDetail(detail.i); else play(); });
@@ -1194,7 +1194,7 @@ sources: function(D, ctl){
       const y0 = 232;
       dx.textAlign = "left"; dx.font = `400 13.5px ${SANS}`; dx.fillStyle = INK3;
       dx.fillText(`Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top.`, x00, y0 + gh + 52);
-      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These counts are a first read: they have not been through the margin check a sold study gets.`, x00, y0 + gh + 72);
+      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These are early counts, without the accuracy check a paid study gets.`, x00, y0 + gh + 72);
     }
     window.__detailCounts = counts;
     $("nDone").textContent = fmt(counts.reduce((a, b) => a + b, 0));
@@ -1270,7 +1270,7 @@ sources: function(D, ctl){
   const unnamed = sites.filter(s => s.i !== NONE && !s.label).length;
   $("cav").textContent = `"Cited" means the AI listed the website as a source. Being cited does not show how much of the answer came from that website. Claude's list of sources is every search result Claude was shown${noneTotal ? `, and ${fmt(noneTotal)} answers cite nothing` : ""}. ${fmt(unnamed)} of the ${fmt(siteTotal)} websites are shown but not named: travel blogs, tour companies and other small sites. From the study `;
   { const a = document.createElement("a"); a.href = "/studies/niagara-wineries/"; a.textContent = "Niagara-on-the-Lake wineries"; $("cav").append(a, document.createTextNode(" by AIVI Labs.")); }
-  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These counts are a first read: they have not been through the margin check a sold study gets.`;
+  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These are early counts, without the accuracy check a paid study gets.`;
   // the ending: the group picked out, and the AIs that cited it most and least
   const spotBy = plats.map((_, k) => queues[k].filter(a => inGroup(a, D.spot.group)).length);
   const hi = spotBy.indexOf(Math.max(...spotBy)), lo = spotBy.indexOf(Math.min(...spotBy));
