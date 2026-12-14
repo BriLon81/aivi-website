@@ -237,6 +237,11 @@
 
   // ======================= view 1: ways to buy =======================
   const WD = D.ways;
+  // full wording on hover (desktop) for each question button
+  document.querySelectorAll("button[data-q]").forEach(b => {
+    const q = b.dataset.q;
+    b.title = q === "all" ? WD.questions.join("\n") : WD.questions[+q];
+  });
   const PILES = [
     {key: "d", col: 2, title: "An insurance company", short: "an insurance company", kinds: ["insurer_direct", "insurer_both"], what: "buying from an insurance company directly"},
     {key: "b", col: 3, title: "A broker", short: "a broker", kinds: ["brokerage_network"], what: "a broker"},
