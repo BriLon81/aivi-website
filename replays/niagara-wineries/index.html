@@ -323,7 +323,7 @@
   <section class="notes">
     <h2>How to read this</h2>
     <div class="cols">
-      <p><strong>A dot is an AI answer, not a visitor or a customer.</strong> When an answer cites several websites, its dot splits into one piece per website, and the pieces land together. Each cluster is one website, made of the answers that cited it. If an answer cited several pages on the same website, that website counts once. When the replay ends, the dots in each cluster group themselves by colour.</p>
+      <p><strong>A dot is an AI answer, not a visitor or a customer.</strong> When an answer cites several websites, its dot splits into one piece per website, and the pieces land together. Each cluster is one website, made of the answers that cited it. An answer that cited several pages on one website counts once for that website. When the replay ends, the dots in each cluster group themselves by colour.</p>
       <p>Click or tap any website, or the title of a group, to see how many of each AI assistant's answers cited that website or group. In that view, the columns are our 16 questions in four groups, and the rows are the 24 times we asked each one.</p>
       <p id="method"></p>
       <p id="cav"></p>
@@ -766,7 +766,7 @@ wineries: function(D, ctl){
   // ---------- start ----------
   $("nTotal").textContent = fmt(total);
   const nQ = new Set(answers.map(a => a.c)).size, perQ = total / (nQ * plats.length);
-  $("lede").textContent = `We asked ${["", "one", "two", "three", "four", "five", "six"][plats.length] || plats.length} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer, which splits and flies to every winery that answer mentioned.`;
+  $("lede").textContent = `We asked ${["", "one", "two", "three", "four", "five", "six"][plats.length] || plats.length} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer. When an answer mentions several wineries, its dot splits and a piece flies to each one.`;
   ledeAll = $("lede").textContent;
   $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to 16 questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; we asked the questions in eight sessions over three days. Counts here cover these four AIs only.`;
   $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These are early counts, without the accuracy check a paid study gets.`;
@@ -1264,11 +1264,11 @@ sources: function(D, ctl){
   $("nTotal").textContent = fmt(total);
   const nQ = new Set(answers.map(a => a.c)).size, perQ = total / (nQ * plats.length);
   const word = n => ["", "one", "two", "three", "four", "five", "six"][n] || n;
-  $("lede").textContent = `We asked ${word(plats.length)} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer, which splits and flies to every website that answer cited.`;
+  $("lede").textContent = `We asked ${word(plats.length)} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer. When an answer cites several websites, its dot splits and a piece flies to each one.`;
   ledeAll = $("lede").textContent;
   $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to ${nQ} questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; we asked the questions in eight sessions over three days. Counts here cover these four AI assistants only, so they are a little lower than on the study page, which also counts Google's AI Overview.`;
   const unnamed = sites.filter(s => s.i !== NONE && !s.label).length;
-  $("cav").textContent = `"Cited" means the AI listed the website as a source. Being cited does not show how much of the answer came from that website. Claude's list of sources is every search result Claude was shown${noneTotal ? `, and ${fmt(noneTotal)} answers cite nothing` : ""}. ${fmt(unnamed)} of the ${fmt(siteTotal)} websites are shown but not named: travel blogs, tour companies and other small sites. From the study `;
+  $("cav").textContent = `"Cited" means the AI listed the website as a source. Being cited does not show how much of the answer came from that website. Claude's sources list includes every search result Claude was shown${noneTotal ? `, and ${fmt(noneTotal)} answers cite nothing` : ""}. ${fmt(unnamed)} of the ${fmt(siteTotal)} websites are shown but not named: travel blogs, tour companies and other small sites. From the study `;
   { const a = document.createElement("a"); a.href = "/studies/niagara-wineries/"; a.textContent = "Niagara-on-the-Lake wineries"; $("cav").append(a, document.createTextNode(" by AIVI Labs.")); }
   $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These are early counts, without the accuracy check a paid study gets.`;
   // the ending: the group picked out, and the AIs that cited it most and least
