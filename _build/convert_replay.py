@@ -47,8 +47,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "_src"
 
 CAVEAT = ('  <div class="rp-caveat" id="caveat" hidden>\n'
-          '    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are a first read, '
-          'not a margin-checked rate, and AI answers change.</p>\n'
+          '    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are early counts, '
+          'without the accuracy check a paid study gets, and AI answers change.</p>\n'
           '    <p class="rp-caveat__cta">Want this measured properly for your business? '
           '<a href="/study/">Get your own study →</a></p>\n'
           '  </div>\n')
