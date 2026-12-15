@@ -62,6 +62,7 @@ LINKS = [
 # A canvas upload not listed here stops the conversion.
 IMAGES = {
     "/_blob/5ef306fe7395d5f17315b78d3e07e169": "/assets/img/replay-niagara-wineries.webp",  # 2026-12-06
+    "https://aivilabs.io/assets/img/replay-car-insurance-ontario.webp": "/assets/img/replay-car-insurance-ontario.webp",  # 2026-12-15, home band
 }
 
 # Home: the findings signup form. The mockup has only the visible field and
