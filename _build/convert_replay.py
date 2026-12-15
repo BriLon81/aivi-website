@@ -49,7 +49,7 @@ SRC = ROOT / "_src"
 CAVEAT = ('  <div class="rp-caveat" id="caveat" hidden>\n'
           '    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are early counts, '
           'without the accuracy check a paid study gets, and AI answers change.</p>\n'
-          '    <p class="rp-caveat__cta">Want this measured properly for your business? '
+          '    <p class="rp-caveat__cta">Run a winery? Your own study shows how often AI names yours, and which pages it read. '
           '<a href="/study/">Get your own study →</a></p>\n'
           '  </div>\n')
 
