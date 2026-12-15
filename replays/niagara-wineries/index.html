@@ -251,20 +251,20 @@
     <div class="endcard" id="end">
       <p class="big" id="endA"></p>
       <p class="big" id="endB"></p>
-      <p class="small">Each dot was one AI answer, not a visitor. Click any winery to see how each AI answered, or colour by question to see which questions those answers were for.</p>
+      <p class="small">Each dot was one AI answer, not a visitor. Click any winery to see how each AI answered, or colour by question to see which question each answer was for.</p>
       <div class="row"><button class="primary" id="endQ" type="button">Colour by question</button><button class="ghost" id="endX" type="button">Look around</button></div>
       <button class="next" type="button" data-view="sources">Next: the websites these answers cited &rarr;</button>
     </div>
   </div>
   <div class="rp-caveat" id="caveat" hidden>
-    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are a first read, not a margin-checked rate, and AI answers change.</p>
+    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are early counts, without the accuracy check a paid study gets, and AI answers change.</p>
     <p class="rp-caveat__cta">Want this measured properly for your business? <a href="/study/">Get your own study →</a></p>
   </div>
   <section class="notes">
     <h2>How to read this</h2>
     <div class="cols">
       <p><strong>A dot is an AI answer, not a visitor or a customer.</strong> When an answer mentions several wineries, its dot splits into one piece per winery, and the pieces land together. Each cluster is made of the answers that mentioned that winery. When the replay ends, the dots in each cluster group themselves by colour.</p>
-      <p>Click or tap any winery to turn it around: of each AI's answers, how many mentioned it. In that view, the columns are our 16 questions in four groups, and the rows are the 24 times we asked each one.</p>
+      <p>Click or tap any winery to see how many of each AI assistant's answers mentioned that winery. In that view, the columns are our 16 questions in four groups, and the rows are the 24 times we asked each one.</p>
       <p id="method"></p>
       <p>Arterra owns Inniskillin and Jackson-Triggs. The Peller group owns Peller Estates, Trius and Wayne Gretzky Estates. A few wineries are left unlabelled. From the study <a href="/studies/niagara-wineries/">Niagara-on-the-Lake wineries</a> by AIVI Labs.</p>
     </div>
@@ -311,20 +311,20 @@
     <div class="endcard" id="end">
       <p class="big" id="endA"></p>
       <p class="big" id="endB"></p>
-      <p class="small">Each dot was one AI answer, not a visitor. Click any website to see which AIs cited it, or colour by question to see which questions those answers were for.</p>
+      <p class="small">Each dot was one AI answer, not a visitor. Click any website to see which AIs cited it, or colour by question to see which question each answer was for.</p>
       <div class="row"><button class="primary" id="endQ" type="button">Colour by question</button><button class="ghost" id="endX" type="button">Look around</button></div>
       <button class="next" type="button" data-view="wineries">Next: the wineries these answers mentioned &rarr;</button>
     </div>
   </div>
   <div class="rp-caveat" id="caveat" hidden>
-    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are a first read, not a margin-checked rate, and AI answers change.</p>
+    <p>These counts come from one set of 16 questions asked November 13–15, 2026. They are early counts, without the accuracy check a paid study gets, and AI answers change.</p>
     <p class="rp-caveat__cta">Want this measured properly for your business? <a href="/study/">Get your own study →</a></p>
   </div>
   <section class="notes">
     <h2>How to read this</h2>
     <div class="cols">
-      <p><strong>A dot is an AI answer, not a visitor or a customer.</strong> When an answer cites several websites, its dot splits into one piece per website, and the pieces land together. Each cluster is one website, made of the answers that cited it. Several pages on the same website count once. When the replay ends, the dots in each cluster group themselves by colour.</p>
-      <p>Click or tap any website, or the title of a group, to turn it around: of each AI's answers, how many cited it. In that view, the columns are our 16 questions in four groups, and the rows are the 24 times we asked each one.</p>
+      <p><strong>A dot is an AI answer, not a visitor or a customer.</strong> When an answer cites several websites, its dot splits into one piece per website, and the pieces land together. Each cluster is one website, made of the answers that cited it. An answer that cited several pages on one website counts once for that website. When the replay ends, the dots in each cluster group themselves by colour.</p>
+      <p>Click or tap any website, or the title of a group, to see how many of each AI assistant's answers cited that website or group. In that view, the columns are our 16 questions in four groups, and the rows are the 24 times we asked each one.</p>
       <p id="method"></p>
       <p id="cav"></p>
     </div>
@@ -661,7 +661,7 @@ wineries: function(D, ctl){
     dx.font = `600 ${G.eF}px ${SANS}`; dx.fillStyle = "#0f7a52"; dx.fillText("One winery, by AI", x00, G.eY);
     dx.font = `600 ${G.tF}px ${DISPLAY}`; dx.fillStyle = INK; dx.fillText(name, x00, G.tY, W - 2 * x00);
     dx.font = `400 ${G.sF}px ${SANS}`; dx.fillStyle = TALL ? INK3 : INK2;
-    dx.fillText(TALL ? "Each dot is one AI answer. Coloured dots mentioned it." : "Each dot is one AI answer. A coloured dot is an answer that mentioned it.", x00, G.sY);
+    dx.fillText(TALL ? "Each dot is one AI answer. Coloured dots are answers that mentioned this winery." : "Each dot is one AI answer. A coloured dot is an answer that mentioned it.", x00, G.sY);
     const counts = [];
     plats.forEach((p, k) => {
       const [x0, y0] = origin(k); let n = 0, tot = 0;
@@ -696,7 +696,7 @@ wineries: function(D, ctl){
       const y0 = 232;
       dx.textAlign = "left"; dx.font = `400 13.5px ${SANS}`; dx.fillStyle = INK3;
       dx.fillText(`Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top.`, x00, y0 + gh + 52);
-      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These counts are a first read: they have not been through the margin check a sold study gets.`, x00, y0 + gh + 72);
+      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These are early counts, without the accuracy check a paid study gets.`, x00, y0 + gh + 72);
     }
     if (TALL){
       const sum = fmt(counts.reduce((a, b) => a + b, 0));
@@ -766,10 +766,10 @@ wineries: function(D, ctl){
   // ---------- start ----------
   $("nTotal").textContent = fmt(total);
   const nQ = new Set(answers.map(a => a.c)).size, perQ = total / (nQ * plats.length);
-  $("lede").textContent = `We asked ${["", "one", "two", "three", "four", "five", "six"][plats.length] || plats.length} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer. It splits and flies to every winery that answer mentioned.`;
+  $("lede").textContent = `We asked ${["", "one", "two", "three", "four", "five", "six"][plats.length] || plats.length} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer. When an answer mentions several wineries, its dot splits and a piece flies to each one.`;
   ledeAll = $("lede").textContent;
-  $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to 16 questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; the asking took eight sittings over three days. Counts here cover these four AIs only.`;
-  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These counts are a first read: they have not been through the margin check a sold study gets.`;
+  $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to 16 questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; we asked the questions in eight sessions over three days. Counts here cover these four AIs only.`;
+  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These are early counts, without the accuracy check a paid study gets.`;
   $("endA").textContent = `${fmt(total)} answers from four AIs, ${dateText}.`;
   $("endB").textContent = `${fmt(closedTotal)} mentioned a winery that has closed.`;
   $("replay").addEventListener("click", () => { if (detail) openDetail(detail.i); else play(); });
@@ -1134,10 +1134,10 @@ sources: function(D, ctl){
   }
   coachEl.addEventListener("click", () => { if (coachT) openDetail({site: coachT.w.i}); });
   function describe(tg){
-    if (tg.zone){ const z = Z[tg.zone]; return {eyebrow: "One kind of website, by AI", name: z.title, sub: `A coloured dot is an answer that cited at least one of these ${z.n} websites.`, subT: "Coloured dots cited one of these.", lede: `at least one of the ${z.n} websites in "${z.title}"`, short: "one of these", it: "one", test: a => inGroup(a, tg.zone)}; }
+    if (tg.zone){ const z = Z[tg.zone]; return {eyebrow: "One kind of website, by AI", name: z.title, sub: `A coloured dot is an answer that cited at least one of these ${z.n} websites.`, subT: "Coloured dots are answers that cited one of these websites.", lede: `at least one of the ${z.n} websites in "${z.title}"`, short: "one of these", it: "one", test: a => inGroup(a, tg.zone)}; }
     const w = sites[tg.site];
-    if (w.i === NONE) return {eyebrow: "Answers with no source, by AI", name: "No source cited", sub: "A coloured dot is an answer that cited no website.", subT: "Coloured dots cited no website.", lede: "no website", short: "no website", it: "none", none: true, test: a => a.t[0] === NONE};
-    return {eyebrow: "One website, by AI", name: nameOf(w) + (w.domain && w.domain !== w.label ? `  ·  ${w.domain}` : ""), sub: "A coloured dot is an answer that cited it.", subT: "Coloured dots cited it.", lede: w.label || "this website", short: w.label || "it", it: "it", test: a => a.t.includes(w.i)};
+    if (w.i === NONE) return {eyebrow: "Answers with no source, by AI", name: "No source cited", sub: "A coloured dot is an answer that cited no website.", subT: "Coloured dots are answers that cited no website.", lede: "no website", short: "no website", it: "none", none: true, test: a => a.t[0] === NONE};
+    return {eyebrow: "One website, by AI", name: nameOf(w) + (w.domain && w.domain !== w.label ? `  ·  ${w.domain}` : ""), sub: "A coloured dot is an answer that cited it.", subT: "Coloured dots are answers that cited this website.", lede: w.label || "this website", short: w.label || "it", it: "it", test: a => a.t.includes(w.i)};
   }
   function drawDetail(){
     if (ctl.dead) return;
@@ -1194,7 +1194,7 @@ sources: function(D, ctl){
       const y0 = 232;
       dx.textAlign = "left"; dx.font = `400 13.5px ${SANS}`; dx.fillStyle = INK3;
       dx.fillText(`Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top.`, x00, y0 + gh + 52);
-      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These counts are a first read: they have not been through the margin check a sold study gets.`, x00, y0 + gh + 72);
+      dx.fillText(`Asked ${dateText} (UTC). Both place wordings together. These are early counts, without the accuracy check a paid study gets.`, x00, y0 + gh + 72);
     }
     window.__detailCounts = counts;
     $("nDone").textContent = fmt(counts.reduce((a, b) => a + b, 0));
@@ -1264,13 +1264,13 @@ sources: function(D, ctl){
   $("nTotal").textContent = fmt(total);
   const nQ = new Set(answers.map(a => a.c)).size, perQ = total / (nQ * plats.length);
   const word = n => ["", "one", "two", "three", "four", "five", "six"][n] || n;
-  $("lede").textContent = `We asked ${word(plats.length)} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer. It splits and flies to every website that answer cited.`;
+  $("lede").textContent = `We asked ${word(plats.length)} AIs the same ${nQ} questions about visiting Niagara-on-the-Lake wineries, ${perQ} times each. That makes ${fmt(total)} answers. Each dot is one answer. When an answer cites several websites, its dot splits and a piece flies to each one.`;
   ledeAll = $("lede").textContent;
-  $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to ${nQ} questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; the asking took eight sittings over three days. Counts here cover these four AIs only, so they run a little under the study page, which also counts Google's AI Overview.`;
+  $("method").textContent = `ChatGPT, Claude, Gemini and Perplexity, ${fmt(total)} answers to ${nQ} questions, asked ${dateText} (UTC). Each AI's answers are replayed in the order we asked them, with the four AIs side by side. Nothing is added, smoothed or left out. The replay is sped up; we asked the questions in eight sessions over three days. Counts here cover these four AI assistants only, so they are a little lower than on the study page, which also counts Google's AI Overview.`;
   const unnamed = sites.filter(s => s.i !== NONE && !s.label).length;
-  $("cav").textContent = `"Cited" means the AI listed the website as a source. It does not show how much of the answer came from it. Claude's list is every search result it was shown${noneTotal ? `, and ${fmt(noneTotal)} answers cite nothing` : ""}. ${fmt(unnamed)} of the ${fmt(siteTotal)} websites are shown but not named: travel blogs, tour companies and other small sites. From the study `;
+  $("cav").textContent = `"Cited" means the AI listed the website as a source. Being cited does not show how much of the answer came from that website. Claude's sources list includes every search result Claude was shown${noneTotal ? `, and ${fmt(noneTotal)} answers cite nothing` : ""}. ${fmt(unnamed)} of the ${fmt(siteTotal)} websites are shown but not named: travel blogs, tour companies and other small sites. From the study `;
   { const a = document.createElement("a"); a.href = "/studies/niagara-wineries/"; a.textContent = "Niagara-on-the-Lake wineries"; $("cav").append(a, document.createTextNode(" by AIVI Labs.")); }
-  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These counts are a first read: they have not been through the margin check a sold study gets.`;
+  $("dnote").textContent = `Columns are our 16 questions, in four groups: ${questions.map(q => q.toLowerCase()).join("; ")}. Rows are the 24 times we asked each one, first at the top. Asked ${dateText} (UTC). These are early counts, without the accuracy check a paid study gets.`;
   // the ending: the group picked out, and the AIs that cited it most and least
   const spotBy = plats.map((_, k) => queues[k].filter(a => inGroup(a, D.spot.group)).length);
   const hi = spotBy.indexOf(Math.max(...spotBy)), lo = spotBy.indexOf(Math.min(...spotBy));
