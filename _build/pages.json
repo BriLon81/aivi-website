@@ -71,7 +71,7 @@
       "out": "replays/weight-loss-clinics-canada/index.html",
       "url": "/replays/weight-loss-clinics-canada/",
       "title": "Online weight-loss clinics in Canada: AI answers, replayed — AIVI Labs",
-      "description": "Ask AI where to get a GLP-1 like Ozempic. Which clinic do you hear about?",
+      "description": "Ask AI where to get a GLP-1 like Ozempic. Which clinic or pharmacy do you hear about?",
       "head_partials": ["replay-weight-loss-clinics-canada-head.html"],
       "require": ["Each dot is one real AI answer.", "Read the study →"]
     },
