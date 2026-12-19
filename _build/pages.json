@@ -57,6 +57,25 @@
       "findings_signup": "before-cta"
     },
     {
+      "source": "studies-weight-loss-clinics-canada.html",
+      "out": "studies/weight-loss-clinics-canada/index.html",
+      "url": "/studies/weight-loss-clinics-canada/",
+      "title": "Online weight-loss clinics in Canada — AIVI Labs",
+      "description": "Ask AI where to get a GLP-1 like Ozempic online. Which clinic you hear about depends on which AI you ask.",
+      "scripts": ["/assets/site.js"],
+      "findings_signup": "before-cta",
+      "require": ["Online weight-loss clinics in Canada", "<a href=\"/replays/weight-loss-clinics-canada/\" class=\"fw-600\">Watch the replay →</a>", "/assets/img/replay-weight-loss-clinics-canada.webp"]
+    },
+    {
+      "source": "replays-weight-loss-clinics-canada.html",
+      "out": "replays/weight-loss-clinics-canada/index.html",
+      "url": "/replays/weight-loss-clinics-canada/",
+      "title": "Online weight-loss clinics in Canada: AI answers, replayed — AIVI Labs",
+      "description": "Ask AI where to get a GLP-1 like Ozempic. Which clinic do you hear about?",
+      "head_partials": ["replay-weight-loss-clinics-canada-head.html"],
+      "require": ["Each dot is one real AI answer.", "Read the study →"]
+    },
+    {
       "source": "studies-car-insurance-ontario.html",
       "out": "studies/car-insurance-ontario/index.html",
       "url": "/studies/car-insurance-ontario/",
