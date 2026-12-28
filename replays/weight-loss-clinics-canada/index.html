@@ -448,7 +448,7 @@
       card(j, set){ const c = this.cols[j]; return {h: c.label, sub: `${cap(c.kind)}. Share of each AI’s answers that named it.`}; },
     },
     sites: {
-      id: "s", cols: SITE_KINDS.map(([label, kind, desc]) => ({label, kind, desc, short: label === "glp1prices.ca" ? ["glp1prices", ".ca"] : label.split(" ").length > 2 ? [label.split(" ").slice(0, 2).join(" "), label.split(" ").slice(2).join(" ")] : [label]})),
+      id: "s", cols: SITE_KINDS.map(([label, kind, desc]) => ({label, kind, desc, short: label === "glp1prices.ca" ? ["glp1prices", ".ca"] : [label]})),
       inCol: (a, j) => a.sc.includes(j), q: "price", stat: 0, skip: 2,
       statLabel: () => "Listed glp1prices.ca",
       ask: q => q === "all" ? "Eight everyday questions about getting a GLP\u20111 like Ozempic in Ontario, Alberta or British Columbia" : "“What’s the cheapest way to get Ozempic in [province]?” and “How much does generic Ozempic cost in [province], and where can I buy it?”",
@@ -472,7 +472,7 @@
     set.forEach(a => { a.t = V.cols.map((_, j) => j).filter(j => V.inCol(a, j)).map(j => a.p * NC + j); });
     const N = set.length, nAi = PN.map((_, k) => set.filter(a => a.p === k).length), maxN = Math.max(...nAi);
     const L = tall
-      ? {W: 400, top: 64, rowH: 92, cellH: 50, gap: 5, x0: 6, hdr: 22, sR: 6, sName: 12, jx: 80, jy: 50}
+      ? {W: 400, top: 70, rowH: 92, cellH: 50, gap: 5, x0: 6, hdr: 22, sR: 6, sName: 12, jx: 80, jy: 50}
       : {W: 1280, top: 86, rowH: 92, cellH: 56, gap: 22, x0: 250, hdr: 8, sR: 9, sName: 14, jx: 160, jy: 80};
     const cw = (L.W - L.x0 - 8 - (NC - 1) * L.gap) / NC;
     let best = null; for (let r = 1; r <= maxN; r++){ const c = Math.ceil(maxN / r), s = Math.min(cw / c, L.cellH / r); if (!best || s > best.s + 1e-9) best = {r, c, s}; }
@@ -502,7 +502,7 @@
         V.cols.forEach((c, j) => { const x0 = L.x0 + j * (cw + L.gap);
           c2.fillStyle = INK; c2.font = `600 ${tall ? 12 : 19}px ${DISPLAY}`;
           c2.font = `600 ${tall ? 12 : 19}px ${DISPLAY}`;
-          const ln = tall ? c.short : wrapText(c2, c.label, cw); ln.forEach((t, i) => c2.fillText(t, x0, L.top - (tall ? 28 + 13 * (ln.length - 1 - i) : 30 + 22 * (ln.length - 1 - i))));
+          const ln = (tall ? c.short : [c.label]).flatMap(t => wrapText(c2, t, cw)); ln.forEach((t, i) => c2.fillText(t, x0, L.top - (tall ? 28 + 13 * (ln.length - 1 - i) : 30 + 22 * (ln.length - 1 - i))));
           c2.fillStyle = INK3; c2.font = `400 ${tall ? 9 : 12.5}px ${SANS}`; if (!tall || c.kind.length < 18) c2.fillText(c.kind, x0, L.top - (tall ? 15 : 12)); });
         clusters.forEach((c, n) => {
           c2.fillStyle = INK2; c2.font = `500 ${tall ? 9 : 13.5}px ${SANS}`;
